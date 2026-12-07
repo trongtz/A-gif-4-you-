@@ -163,8 +163,8 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | Task | Title | Status |
 |---|---|---|
 | T0 | Git init + baseline commit | ✅ |
-| T1 | Stylesheet split | ⬜ |
-| T2 | Motion hooks | ⬜ |
+| T1 | Stylesheet split | ✅ |
+| T2 | Motion hooks | ✅ |
 | T3 | Backdrop layers | ⬜ |
 | T4 | Houses | ⬜ |
 | T5 | Hero tree + anchors | ⬜ |
