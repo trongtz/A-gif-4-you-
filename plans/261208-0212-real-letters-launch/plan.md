@@ -78,7 +78,7 @@ Source spec: docs/specs/261208-real-letters-launch.md
   - `WriteWishForm` uses `useActionState`: it shows the server's Vietnamese error and, on success, the "đang chờ duyệt" confirmation.
   - pgTAP covers every refusal code. A node contract test checks the real RPC payload against the Contracts table.
 - covers: AC-2, AC-3, AC-14 (write side)
-- files: `supabase/migrations/*_submit_letter.sql`, `supabase/tests/02_submit_letter.sql`, `src/app/actions/letters.ts`, `src/components/pages/WriteWishForm.tsx`, `tests/contracts-write.test.ts`
+- files: `supabase/migrations/*_submit_letter.sql`, `supabase/tests/02_submit_letter.sql`, `supabase/seed.sql`, `src/app/actions/letters.ts`, `src/components/pages/WriteWishForm.tsx`, `tests/contracts-write.test.ts`, `tests/helpers.ts`
 - depends: T1, T2
 
 ### T4. Owner sign-in and admin gate  `risk: auth`
@@ -301,7 +301,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 | T0 Local stack, deps, test runner | Setup | ✅ |
 | T1 P1 schema | Foundational | ✅ |
 | T2 Server plumbing, proxy, ensureVisitor | Foundational | ✅ |
-| T3 Write a letter | P1 | ⬜ |
+| T3 Write a letter | P1 | ✅ |
 | T4 Owner sign-in `risk: auth` | P1 | ⬜ |
 | T5 Moderation queue | P1 | ⬜ |
 | T6 Gift RPC | P1 | ⬜ |

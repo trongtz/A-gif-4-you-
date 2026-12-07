@@ -1,7 +1,7 @@
 -- T1: the core tables exist, are locked away from visitors, and enforce their own rules.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(14);
 
 select has_table('private', 'letters', 'letters table exists');
 select has_table('private', 'deliveries', 'deliveries table exists');
@@ -14,9 +14,13 @@ select is(
   (select count(*)::int from pg_tables where schemaname = 'private' and not rowsecurity),
   0, 'every private table has row level security enabled');
 
--- Seeded event window: 10/12 00:00 to 26/12 23:59:59, Asia/Ho_Chi_Minh.
-select is((select opens_at from private.event_settings), '2026-12-10 00:00:00+07'::timestamptz, 'event opens 10/12 local');
-select is((select closes_at from private.event_settings), '2026-12-26 23:59:59+07'::timestamptz, 'event closes 26/12 local');
+-- Production event window: 10/12 00:00 to 26/12 23:59:59, Asia/Ho_Chi_Minh.
+-- The local seed opens the live row wide, so check what a fresh row gets.
+select is((select count(*)::int from private.event_settings), 1, 'exactly one event settings row');
+delete from private.event_settings;
+insert into private.event_settings default values;
+select is((select opens_at from private.event_settings), '2026-12-10 00:00:00+07'::timestamptz, 'event opens 10/12 local by default');
+select is((select closes_at from private.event_settings), '2026-12-26 23:59:59+07'::timestamptz, 'event closes 26/12 local by default');
 
 -- Integrity rules hold even for a privileged writer.
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000a', 'a@test.local');

@@ -9,15 +9,16 @@
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 
--- The event window. Exactly one row (id is always true).
+-- The event window. Exactly one row (id is always true). The defaults are the
+-- production season, 10/12-26/12/2026 in Asia/Ho_Chi_Minh; the owner changes
+-- the row from the admin page, and the local seed opens it wide for development.
 create table private.event_settings (
   id boolean primary key default true check (id),
-  opens_at timestamptz not null,
-  closes_at timestamptz not null,
+  opens_at timestamptz not null default '2026-12-10 00:00:00+07',
+  closes_at timestamptz not null default '2026-12-26 23:59:59+07',
   check (closes_at > opens_at)
 );
-insert into private.event_settings (opens_at, closes_at)
-values ('2026-12-10 00:00:00+07', '2026-12-26 23:59:59+07');
+insert into private.event_settings default values;
 
 -- People who may moderate. Rows are added by hand, never by the app.
 create table private.owners (
