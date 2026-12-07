@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+<clipPath id="g2-front"><rect x="40" y="54" width="64" height="98" rx="2"/></clipPath>
+<path d="M104 54L124 41L124 139L104 152Z" fill="#185342"/>
+<path d="M40 54L60 41L124 41L104 54Z" fill="#478673"/>
+<rect x="40" y="54" width="64" height="98" rx="2" fill="#1f6b54"/>
+<g clip-path="url(#g2-front)"><path d="M-58 152L40 54" stroke="#2b8068" stroke-width="5"/><path d="M-40 152L58 54" stroke="#2b8068" stroke-width="5"/><path d="M-22 152L76 54" stroke="#2b8068" stroke-width="5"/><path d="M-4 152L94 54" stroke="#2b8068" stroke-width="5"/><path d="M14 152L112 54" stroke="#2b8068" stroke-width="5"/><path d="M32 152L130 54" stroke="#2b8068" stroke-width="5"/><path d="M50 152L148 54" stroke="#2b8068" stroke-width="5"/><path d="M68 152L166 54" stroke="#2b8068" stroke-width="5"/><path d="M86 152L184 54" stroke="#2b8068" stroke-width="5"/><rect x="40" y="54" width="64" height="34.3" fill="#fff" opacity=".07"/><rect x="40" y="146" width="64" height="6" fill="#000" opacity=".12"/></g>
+<rect x="67.5" y="54" width="9" height="98" fill="#f4e8d2"/>
+<rect x="69.5" y="54" width="2.6999999999999997" height="98" fill="#f8f0e2" opacity=".55"/>
+<path d="M104 98.5L124 85.5L124 94.5L104 107.5Z" fill="#b7ae9e"/>
+<path d="M67.5 54L87.5 41L96.5 41L76.5 54Z" fill="#f8f0e2"/>
+<path d="M50 45.25L114 45.25L116 49.75L52 49.75Z" fill="#f4e8d2"/>
+<path d="M40 54L104 54L124 41" fill="none" stroke="#fff" stroke-width="1.2" opacity=".25"/>
+<path d="M82 47.5C52 17.5 38 43.5 76 49.5Z" fill="#c23a45"/><path d="M82 47.5C112 15.5 128 41.5 88 49.5Z" fill="#a5313b"/><path d="M78 47.5C62 31.5 54 43.5 74 47.5" fill="none" stroke="#da898f" stroke-width="2" opacity=".7"/><path d="M79 49.5l-10 24l7 -3l4 7zM85 49.5l12 22l-7 -2l-3 7z" fill="#9b2e37"/><ellipse cx="82" cy="47.5" rx="7" ry="5.5" fill="#c84e58"/></svg>

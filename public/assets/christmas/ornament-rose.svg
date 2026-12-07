@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 84" width="64" height="84">
+<defs>
+<radialGradient id="o-rose" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#ffe4dc"/><stop offset=".45" stop-color="#d98a86"/><stop offset="1" stop-color="#6d3340"/></radialGradient>
+<linearGradient id="o-rose-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7a34"/><stop offset=".5" stop-color="#f4dc9a"/><stop offset="1" stop-color="#a7843a"/></linearGradient>
+<clipPath id="o-rose-clip"><circle cx="32" cy="48" r="26"/></clipPath>
+</defs>
+<circle cx="32" cy="6" r="4" fill="none" stroke="#d9c38a" stroke-width="1.6"/>
+<circle cx="32" cy="48" r="26" fill="url(#o-rose)"/>
+<g clip-path="url(#o-rose-clip)" opacity=".85">
+<path d="M4 44Q32 54 60 44v8Q32 62 4 52z" fill="#f7d3cb" opacity=".75"/>
+<path d="M4 44Q32 54 60 44" fill="none" stroke="#fff" stroke-width=".8" opacity=".45"/>
+<g fill="#fff" opacity=".55"><circle cx="14" cy="50" r="1.3"/><circle cx="24" cy="53" r="1.3"/><circle cx="34" cy="54" r="1.3"/><circle cx="44" cy="52" r="1.3"/><circle cx="53" cy="49" r="1.3"/></g>
+</g>
+<ellipse cx="22" cy="36" rx="7" ry="4.5" transform="rotate(-35 22 36)" fill="#fff" opacity=".75"/>
+<circle cx="18" cy="44" r="1.6" fill="#fff" opacity=".6"/>
+<rect x="25" y="10" width="14" height="12" rx="2.5" fill="url(#o-rose-cap)"/>
+<path d="M25 14h14M25 18h14" stroke="#7d5f25" stroke-width=".8" opacity=".6"/>
+</svg>

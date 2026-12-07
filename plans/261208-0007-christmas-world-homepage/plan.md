@@ -168,7 +168,7 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T3 | Backdrop layers | ✅ |
 | T4 | Houses | ✅ |
 | T5 | Hero tree + anchors | ✅ |
-| T6 | Gifts, ornaments, props | ⬜ |
+| T6 | Gifts, ornaments, props | ✅ |
 | T7 | Reindeer + sleigh | ⬜ |
 | T8 | ChristmasScene + parallax | ⬜ |
 | T9 | TwinklingStars | ⬜ |
