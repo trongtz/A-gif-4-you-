@@ -266,6 +266,7 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 | `list_approved_letters` (owner, added in T5 for hiding) | — | `{ ok:true, letters:[{ id, body, approved_at, recipient_count }] }` (newest first, ≤ 200) | `forbidden` |
 | `decide_letter` (owner) | `{ id: uuid, decision:'approve'\|'reject' }` | `{ ok:true, status }` | `forbidden`, `not_found`, `invalid_transition`, `invalid_decision` |
 | `hide_letter` (owner) | `{ id: uuid }` | `{ ok:true }` | `forbidden`, `not_found`, `invalid_transition` |
+| `event_window` (anyone, added in T9 for the closed state) | — | `{ opens_at, closes_at }` (ISO) | — |
 | `set_event_window` (owner) | `{ opens_at, closes_at }` (ISO, with offset) | `{ ok:true }` | `forbidden`, `invalid_range` |
 | `toggle_heart` | `{ letter_id }` | `{ hearted: bool, hearts: int }` | `not_readable` |
 | `toggle_save` | `{ letter_id }` | `{ saved: bool }` | `not_readable` |
@@ -310,7 +311,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T6 Gift RPC | P1 | ✅ |
 | T7 Gift panel on real data | P1 | ✅ |
 | T8 Decorative ornaments, real counter | P1 | ✅ |
-| T9 Event window | P1 | ⬜ |
+| T9 Event window | P1 | ✅ |
 | T10 P1 leak probe | P1 | ⬜ |
 | T11 P2 schema, reader rights | P2 | ⬜ |
 | T12 Hearts and saves | P2 | ⬜ |

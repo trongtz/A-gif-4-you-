@@ -12,6 +12,8 @@ import { GiftExperience } from "@/components/pages/GiftExperience";
 import { MemoriesContent } from "@/components/pages/MemoriesContent";
 import { WriteWishForm } from "@/components/pages/WriteWishForm";
 import { HeroActions } from "@/components/pages/HeroActions";
+import { SeasonClosedPanel } from "@/components/pages/SeasonClosed";
+import { eventPhase, nextBoundaryMs, type EventPhase, type EventWindow } from "@/lib/eventWindow";
 
 type Panel = "community" | "write" | "memories" | "gift" | "help" | null;
 
@@ -23,9 +25,29 @@ const panelInfo: Record<Exclude<Panel, null>, { eyebrow: string; title: string }
   help: { eyebrow: "CHÀO MỪNG ĐẾN VỚI KHU RỪNG", title: "Một chút tử tế, chuyền tay nhau" },
 };
 
-/** approvedLetters: the real count of letters on the tree, or null when it could not be read. */
-export function SingleScreenExperience({ approvedLetters }: { approvedLetters: number | null }) {
+type Props = {
+  /** The real count of letters on the tree, or null when it could not be read. */
+  approvedLetters: number | null;
+  /** The season; null when it could not be read (the server still enforces it). */
+  eventWindow: EventWindow | null;
+};
+
+export function SingleScreenExperience({ approvedLetters, eventWindow }: Props) {
   const [panel, setPanel] = useState<Panel>(null);
+  const [phase, setPhase] = useState<EventPhase>("open");
+
+  // The page is cached, so the phase is worked out in the browser, and again when it next changes (one timer, no loop).
+  useEffect(() => {
+    let timer: number | undefined;
+    const update = () => {
+      const now = Date.now();
+      setPhase(eventPhase(eventWindow, now));
+      const wait = nextBoundaryMs(eventWindow, now);
+      if (wait !== null && wait < 2 ** 31 - 1) timer = window.setTimeout(update, wait);
+    };
+    update();
+    return () => window.clearTimeout(timer);
+  }, [eventWindow]);
   const [soundOn, setSoundOn] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   useAmbientSound(soundOn);
@@ -70,6 +92,8 @@ export function SingleScreenExperience({ approvedLetters }: { approvedLetters: n
       />
       <HeroActions
         letterCount={approvedLetters}
+        phase={phase}
+        eventWindow={eventWindow}
         onSendWish={() => setPanel("write")}
         onOpenGift={() => setPanel("gift")}
       />
@@ -81,9 +105,9 @@ export function SingleScreenExperience({ approvedLetters }: { approvedLetters: n
             {panel !== "gift" && <h2 id="screen-panel-title">{panelInfo[panel].title}</h2>}
             {panel === "gift" && <h2 id="screen-panel-title" className="sr-only">{panelInfo[panel].title}</h2>}
             {panel === "community" && <CommunityContent />}
-            {panel === "write" && <WriteWishForm />}
+            {panel === "write" && (phase === "open" ? <WriteWishForm /> : <SeasonClosedPanel phase={phase} window={eventWindow} what="write" />)}
             {panel === "memories" && <MemoriesContent />}
-            {panel === "gift" && <GiftExperience />}
+            {panel === "gift" && (phase === "open" ? <GiftExperience /> : <SeasonClosedPanel phase={phase} window={eventWindow} what="gift" />)}
             {panel === "help" && <div className="help-copy"><p>Gửi đi điều bạn muốn trao, hoặc mở một món quà để đọc lời nhắn từ một người lạ.</p><div className="help-actions"><button onClick={() => setPanel("write")}><Send size={15} /> Gửi một lời nhắn</button><button onClick={() => setPanel("gift")}><Heart size={15} /> Nhận lời nhắn</button></div><small>Những lời nhắn được kiểm duyệt trước khi xuất hiện công khai.</small></div>}
           </motion.section>
         </motion.div>}

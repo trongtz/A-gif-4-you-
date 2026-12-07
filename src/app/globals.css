@@ -149,7 +149,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .state-icon { display: grid; place-items: center; width: 43px; height: 43px; margin: 0 auto 15px; border: 1px solid rgba(225,195,126,.28); border-radius: 50%; color: #ddc077; background: rgba(225,195,126,.055); }
 .state-loading .state-icon svg { animation: spin 1.5s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.state-panel h2 { font: 400 23px var(--serif); color: #eee5d5; margin: 0 0 8px; }.state-panel p { font-size: 11px; color: #9daab5; line-height: 1.75; margin: 0 auto 18px; max-width: 340px; }
+.state-panel h2 { font: 400 23px var(--serif); color: #eee5d5; margin: 0 0 8px; }.state-panel p { font-size: 14px; color: #b3bfca; line-height: 1.75; margin: 0 auto 18px; max-width: 340px; }
 .state-error .state-icon { color: #e4a49a; border-color: rgba(228,164,154,.35); }
 .loading-page { min-height: 80svh; display: grid; place-items: center; }
 

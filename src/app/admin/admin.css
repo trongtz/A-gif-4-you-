@@ -20,3 +20,9 @@
 .admin-item-actions { display: flex; gap: 8px; }
 .admin-item-actions .button { min-height: 40px; padding: 0 18px; }
 .admin-item-actions .button:disabled { opacity: .55; cursor: wait; transform: none; }
+.admin-window-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 14px; }
+.admin-window-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.admin-window-fields input { min-height: 44px; padding: 0 10px; border-radius: 4px; border: 1px solid rgba(233,210,155,.25); background: rgba(6,17,36,.7); color: var(--snow); font-size: 15px; color-scheme: dark; }
+.admin-window-fields .button { min-height: 44px; }
+.admin-saved { min-height: 20px; margin: 10px 0 0; font-size: 13px; color: #a8d5b5; }
+.admin-window .form-error { margin: 10px 0 0; }

@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { hcmLocalToIso } from "@/lib/eventWindow";
 
 export type OwnerSignInState = { status: "idle" } | { status: "error"; code: "invalid" | "server" };
 
@@ -60,4 +61,25 @@ export async function decideLetter(id: string, decision: "approve" | "reject") {
 
 export async function hideLetter(id: string) {
   return moderate("hide_letter", { p_id: id });
+}
+
+export type EventWindowState = { status: "idle" | "saved" } | { status: "error"; code: "invalid_range" | "forbidden" | "server" };
+
+/** Sets the season from two datetime-local values read as Vietnam time. */
+export async function setEventWindow(_previous: EventWindowState, formData: FormData): Promise<EventWindowState> {
+  const opensAt = hcmLocalToIso(String(formData.get("opens_at") ?? ""));
+  const closesAt = hcmLocalToIso(String(formData.get("closes_at") ?? ""));
+  if (!opensAt || !closesAt) return { status: "error", code: "invalid_range" };
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc("set_event_window", { p_opens_at: opensAt, p_closes_at: closesAt });
+    if (error || !data) return { status: "error", code: "server" };
+    const result = data as { ok: boolean; code?: "invalid_range" | "forbidden" };
+    if (!result.ok) return { status: "error", code: result.code ?? "server" };
+  } catch {
+    return { status: "error", code: "server" };
+  }
+  revalidatePath("/"); // the closed banner
+  refresh();
+  return { status: "saved" };
 }
