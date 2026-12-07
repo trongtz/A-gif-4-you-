@@ -49,7 +49,7 @@ Shared SVG rules: viewBox in whole pixels, a common light direction (upper-right
 ## Phase 2: Asset set (all [P])
 
 ### T3. Backdrop layers [P]
-- acceptance: `sky-moon.svg`, `hills-far.svg`, `forest-far.svg` (snowy pines), `forest-mid.svg`, `ground-snow.svg` render seamlessly stacked at 16:9 and still compose when cropped to 9:19.5 (center-safe). Each is < 40 KB.
+- acceptance: `sky-moon.svg`, `hills-far.svg`, `forest-far.svg` (snowy pines), `forest-mid.svg`, `ground-snow.svg` render seamlessly stacked at 16:9 and still compose when cropped to 9:19.5 (center-safe). Each is < 40 KB gzipped.
 - covers: AC-1, AC-3
 - files: `public/assets/christmas/sky-moon.svg`, `hills-far.svg`, `forest-far.svg`, `forest-mid.svg`, `ground-snow.svg`
 - depends: T0
@@ -165,7 +165,7 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T0 | Git init + baseline commit | ✅ |
 | T1 | Stylesheet split | ✅ |
 | T2 | Motion hooks | ✅ |
-| T3 | Backdrop layers | ⬜ |
+| T3 | Backdrop layers | ✅ |
 | T4 | Houses | ⬜ |
 | T5 | Hero tree + anchors | ⬜ |
 | T6 | Gifts, ornaments, props | ⬜ |

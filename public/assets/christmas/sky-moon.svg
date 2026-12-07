@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+<defs>
+<radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#fbe9bd" stop-opacity=".42"/><stop offset=".3" stop-color="#d9d3c0" stop-opacity=".14"/><stop offset=".62" stop-color="#9fb3dd" stop-opacity=".05"/><stop offset="1" stop-color="#9fb3dd" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="moon-disc" cx="38%" cy="34%" r="70%">
+<stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#f6e8c4"/><stop offset="1" stop-color="#dcc697"/>
+</radialGradient>
+</defs>
+<circle cx="160" cy="160" r="160" fill="url(#moon-halo)"/>
+<circle cx="160" cy="160" r="46" fill="url(#moon-disc)"/>
+<g fill="#d8c08f" opacity=".45">
+<ellipse cx="146" cy="146" rx="9" ry="7"/><ellipse cx="176" cy="170" rx="12" ry="9"/><ellipse cx="150" cy="182" rx="5" ry="4"/><ellipse cx="180" cy="140" rx="4" ry="3.5"/><ellipse cx="135" cy="168" rx="3.5" ry="3"/>
+</g>
+<path d="M188 124a46 46 0 0 1 6 66 52 52 0 0 0-6-66z" fill="#fff" opacity=".35"/>
+</svg>
