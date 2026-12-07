@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { Gift, Sparkles } from "lucide-react";
-import type { WishMessage } from "@/data/demo/messages";
+import type { WishMessage } from "@/lib/letters/types";
 import { asMessage } from "@/lib/letterView";
 import { openGift as requestGift } from "@/app/actions/gifts";
 import { MessageModal } from "@/components/christmas/MessageModal";

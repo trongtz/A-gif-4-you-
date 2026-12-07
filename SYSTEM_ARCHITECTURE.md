@@ -1,5 +1,7 @@
 # The Wish Tree — System Architecture
 
+> **Đã được thay thế một phần (08/12/2026):** nơi tài liệu này khác `docs/specs/261208-real-letters-launch.md` và mã đã triển khai, spec và mã là chuẩn. Bản triển khai: Next.js App Router + server actions, Supabase (bảng trong schema `private`, RLS bật, không cấp quyền bảng; mọi truy cập qua hàm `security definer` trong `public`), định danh ẩn danh của Supabase Auth, một chủ trang duy nhất trong `private.owners`.
+
 > Bản thiết kế để review. Chưa tạo ứng dụng, migration hay dữ liệu mẫu production.
 
 ## 1. Quyết định kiến trúc

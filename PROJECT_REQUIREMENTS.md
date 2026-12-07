@@ -1,5 +1,7 @@
 # The Wish Tree — Product Requirements
 
+> **Đã được thay thế một phần (08/12/2026):** nơi tài liệu này khác `docs/specs/261208-real-letters-launch.md`, spec đó là chuẩn. Cụ thể: không có category, không chọn màu quả châu, không nickname (mọi thư và hồi âm đều ẩn danh); không giới hạn 5 món quà mỗi ngày; Cộng đồng chỉ là top 50 nhiều tim nhất (không sắp xếp mới nhất/nổi bật/ngẫu nhiên, không lọc); quả châu chỉ để trang trí, thư chỉ đọc được khi mở quà; mỗi thư tới tối đa 100 người nhận.
+
 > Trạng thái: bản đề xuất để review kiến trúc, chưa triển khai. Căn cứ: `idea.md`, `plan.md` và yêu cầu hiện tại. File `idea.md` được dùng dù yêu cầu gõ tên `idead.md`.
 
 ## 1. Tầm nhìn

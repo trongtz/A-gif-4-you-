@@ -322,5 +322,5 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T14 Community top 50 | P2 | ✅ |
 | T15 Memories | P2 | ✅ |
 | T16 Reports, admin counts | P2 | ✅ |
-| T17 Clean-up, NFR checks | Polish | ⬜ |
+| T17 Clean-up, NFR checks | Polish | ✅ |
 | T18 Cloud setup, deploy `risk: secrets/deploy/irreversible` | Launch | ⬜ |

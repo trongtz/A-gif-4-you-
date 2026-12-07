@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart, MessageCircle } from "lucide-react";
-import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
+import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/lib/letters/types";
 
 /**
  * A letter as a card. `message.likes` is the real heart count; hearting,

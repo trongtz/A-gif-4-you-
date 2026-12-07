@@ -22,7 +22,7 @@ export function WriteWishForm() {
   const [dismissed, setDismissed] = useState<SubmitLetterState | null>(null);
 
   if (state.status === "sent" && state !== dismissed) {
-    return <section className="submitted-card" aria-live="polite"><span className="submitted-icon"><Check size={25} /></span><div className="page-eyebrow">LỜI NHẮN ĐÃ ĐƯỢC GỬI</div><h2>Cảm ơn bạn đã thắp lên một ánh đèn.</h2><p>Lời nhắn đang chờ duyệt. Khi được duyệt, nó sẽ trở thành món quà cho tối đa 100 người lạ.</p><button className="button button-gold" onClick={() => { setContent(""); setDismissed(state); }}>Viết thêm một lời nhắn</button></section>;
+    return <section className="submitted-card" aria-live="polite"><span className="submitted-icon"><Check size={25} /></span><div className="page-eyebrow">LỜI NHẮN ĐÃ ĐƯỢC GỬI</div><h2>Cảm ơn bạn đã thắp lên một ánh đèn.</h2><p>Lời nhắn đang chờ duyệt. Khi được duyệt, nó sẽ trở thành món quà cho tối đa 100 người lạ.</p>{/* The submit button is gone now: keep keyboard users on the confirmation. */}<button className="button button-gold" autoFocus onClick={() => { setContent(""); setDismissed(state); }}>Viết thêm một lời nhắn</button></section>;
   }
 
   const serverError = state.status === "error" && state !== dismissed ? ERRORS[state.code] : "";

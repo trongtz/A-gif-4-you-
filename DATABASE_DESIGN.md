@@ -1,5 +1,7 @@
 # The Wish Tree — Database Design
 
+> **Đã được thay thế (08/12/2026):** lược đồ thực tế nằm trong `supabase/migrations/` theo `docs/specs/261208-real-letters-launch.md`: `private.letters`, `deliveries`, `hearts`, `saves`, `replies`, `reports`, `moderation_log`, `event_settings`, `owners`. Không có category, nickname, `display_name_mode` hay `featured_messages`.
+
 > Thiết kế logic PostgreSQL/Supabase để review; chưa phải migration chạy được. Mọi thời gian dùng `timestamptz` (UTC lưu trữ); event có IANA timezone hiển thị.
 
 ## 1. Nguyên tắc

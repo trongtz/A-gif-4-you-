@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Send, Trash2 } from "lucide-react";
 import { addReply, deleteMyReply, listReplies, type AddReplyResult, type Reply } from "@/app/actions/social";
-import { ANONYMOUS_SIGNATURE } from "@/data/demo/messages";
+import { ANONYMOUS_SIGNATURE } from "@/lib/letters/types";
 import { ReportButton } from "./ReportButton";
 
 const ERRORS: Record<Extract<AddReplyResult, { status: "error" }>["code"], string> = {

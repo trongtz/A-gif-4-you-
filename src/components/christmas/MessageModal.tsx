@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Bookmark, Heart, MessageCircle, X } from "lucide-react";
 import { LetterReplies } from "./LetterReplies";
 import { ReportButton } from "./ReportButton";
-import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
+import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/lib/letters/types";
 import { getLetterState, setHeart, setSave } from "@/app/actions/social";
 
 /** letterId: a real letter; enables hearts and saves backed by the database. Without it the modal only reads. */
