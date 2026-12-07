@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" width="220" height="210" data-chimney="78 22">
+<defs>
+<radialGradient id="h2-win" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#e98f2e"/></radialGradient>
+<radialGradient id="h2-spill" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#ffc56a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient>
+<linearGradient id="h2-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".7" stop-color="#d4dff2"/><stop offset="1" stop-color="#a7b8dc"/></linearGradient>
+<linearGradient id="h2-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2944"/><stop offset=".6" stop-color="#36345a"/><stop offset="1" stop-color="#46446c"/></linearGradient>
+<linearGradient id="h2-brick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2c33"/><stop offset="1" stop-color="#6e4048"/></linearGradient>
+</defs>
+<style>.win{animation:glow 5.5s ease-in-out infinite alternate}.win2{animation-duration:7.3s;animation-delay:-2s}@keyframes glow{from{opacity:1}to{opacity:.82}}@media (prefers-reduced-motion:reduce){.win{animation:none}}</style>
+<rect x="68" y="26" width="20" height="50" fill="url(#h2-brick)"/>
+<path d="M66 26q11 -8 24 0v6h-24z" fill="#eef3fb"/>
+<rect x="62" y="80" width="100" height="120" fill="url(#h2-wall)"/>
+<path d="M62 80v120M162 80v120" stroke="#22213a" stroke-width="3"/>
+<g>
+<rect x="73" y="97" width="30" height="36" rx="2" fill="#1c1a2c"/>
+<rect class="win" x="76" y="100" width="24" height="30" rx="1" fill="url(#h2-win)"/>
+<path d="M88 100v30M76 115h24" stroke="#3a2618" stroke-width="2.4"/>
+<path d="M71 133h34" stroke="#e8eff9" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="121" y="97" width="30" height="36" rx="2" fill="#1c1a2c"/>
+<rect class="win win2" x="124" y="100" width="24" height="30" rx="1" fill="url(#h2-win)"/>
+<path d="M136 100v30M124 115h24" stroke="#3a2618" stroke-width="2.4"/>
+<path d="M119 133h34" stroke="#e8eff9" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="73" y="147" width="30" height="36" rx="2" fill="#1c1a2c"/>
+<rect class="win win2" x="76" y="150" width="24" height="30" rx="1" fill="url(#h2-win)"/>
+<path d="M88 150v30M76 165h24" stroke="#3a2618" stroke-width="2.4"/>
+<path d="M71 183h34" stroke="#e8eff9" stroke-width="4" stroke-linecap="round"/>
+</g>
+<rect x="118" y="148" width="30" height="52" rx="14" fill="#1b2f2a"/><rect x="121" y="151" width="24" height="49" rx="12" fill="#244a3c"/><circle cx="141" cy="176" r="1.8" fill="#e9c46a"/>
+<g><circle cx="133" cy="162" r="7" fill="none" stroke="#1f5a3e" stroke-width="3.8500000000000005"/><circle cx="133" cy="162" r="7" fill="none" stroke="#2e7a54" stroke-width="1.54" stroke-dasharray="2 3"/><path d="M129 168l4 -3l4 3l-4 2z" fill="#c23a45"/><circle cx="128.8" cy="158.5" r="1.4" fill="#e04a55"/><circle cx="137.9" cy="160.6" r="1.4" fill="#e04a55"/></g>
+<path d="M44 92Q42 84 50 78L108 16Q112 12 116 16L174 78Q182 84 180 92Q177 97 170 92L112 32L54 92Q47 97 44 92Z" fill="url(#h2-roof)"/><path d="M58 88q3 9 6 0M96 52q3 7 6 0M160 86q3 8 6 0" fill="#e5edf9"/><path d="M44 92Q42 84 50 78L108 16Q112 12 116 16L174 78Q182 84 180 92Q177 97 170 92L112 32L54 92Q47 97 44 92Z" fill="none" stroke="#8fa2cc" stroke-width="1.2" opacity=".5"/>
+<g>
+<rect x="100" y="51" width="24" height="24" rx="12" fill="#1c1a2c"/>
+<rect class="win" x="103" y="54" width="18" height="18" rx="9" fill="url(#h2-win)"/>
+<path d="M112 54v18M103 63h18" stroke="#3a2618" stroke-width="2.4"/>
+<path d="M98 75h28" stroke="#e8eff9" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="#ffd27a"><circle cx="60" cy="96" r="2.2"/><circle cx="76" cy="99" r="2.2" fill="#e04a55"/><circle cx="92" cy="101" r="2.2" fill="#7fd3c4"/><circle cx="108" cy="102" r="2.2"/><circle cx="124" cy="101" r="2.2" fill="#e04a55"/><circle cx="140" cy="99" r="2.2" fill="#7fd3c4"/><circle cx="156" cy="96" r="2.2"/></g>
+<ellipse cx="112" cy="201" rx="72" ry="12" fill="url(#h2-spill)" opacity=".7"/><path d="M44 200q34 -12 68 -8t68 0v10h-136z" fill="#dfe8f6"/>
+</svg>
