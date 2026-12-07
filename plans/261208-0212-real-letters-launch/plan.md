@@ -312,7 +312,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T7 Gift panel on real data | P1 | ✅ |
 | T8 Decorative ornaments, real counter | P1 | ✅ |
 | T9 Event window | P1 | ✅ |
-| T10 P1 leak probe | P1 | ⬜ |
+| T10 P1 leak probe | P1 | ✅ |
 | T11 P2 schema, reader rights | P2 | ⬜ |
 | T12 Hearts and saves | P2 | ⬜ |
 | T13 Replies with moderation | P2 | ⬜ |
