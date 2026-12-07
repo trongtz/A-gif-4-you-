@@ -7,6 +7,7 @@ import { ChristmasScene } from "@/components/christmas/ChristmasScene";
 import { ChristmasTree } from "@/components/christmas/ChristmasTree";
 import { MessageModal } from "@/components/christmas/MessageModal";
 import { ORNAMENT_ANCHORS } from "@/components/christmas/treeAnchors";
+import { useAmbientSound } from "@/components/christmas/useAmbientSound";
 import { SiteHeader, type HeaderView } from "@/components/layout/SiteHeader";
 import { CommunityContent } from "@/components/pages/CommunityContent";
 import { GiftExperience } from "@/components/pages/GiftExperience";
@@ -30,6 +31,7 @@ export function SingleScreenExperience() {
   const [message, setMessage] = useState<WishMessage | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
+  useAmbientSound(soundOn);
 
   function closePanel() { setPanel(null); }
 

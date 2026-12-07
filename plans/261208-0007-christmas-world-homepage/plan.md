@@ -177,6 +177,6 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T12 | FlyingReindeer + smoke | ✅ |
 | T13 | Header + hero + cleanup | ✅ |
 | T14 | GiftOpeningAnimation | ✅ |
-| T15 | Sound toggle | ⬜ |
+| T15 | Sound toggle | ✅ |
 | T16 | Reduced-motion/responsive pass | ⬜ |
 | T17 | Build gate + live UAT | ⬜ |
