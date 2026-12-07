@@ -170,7 +170,7 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T5 | Hero tree + anchors | ✅ |
 | T6 | Gifts, ornaments, props | ✅ |
 | T7 | Reindeer + sleigh | ✅ |
-| T8 | ChristmasScene + parallax | ⬜ |
+| T8 | ChristmasScene + parallax | ✅ |
 | T9 | TwinklingStars | ⬜ |
 | T10 | SnowfallCanvas | ⬜ |
 | T11 | Tree, lights, ornaments, hanging gifts | ⬜ |
