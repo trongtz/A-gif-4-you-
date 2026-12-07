@@ -3,16 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Send, X } from "lucide-react";
+import { ChristmasScene } from "@/components/christmas/ChristmasScene";
 import { ChristmasTree } from "@/components/christmas/ChristmasTree";
-import { BackgroundLayer } from "@/components/christmas/layers/BackgroundLayer";
-import { DecorationsLayer } from "@/components/christmas/layers/DecorationsLayer";
-import { SnowEffectsLayer } from "@/components/christmas/layers/SnowEffectsLayer";
 import { MessageModal } from "@/components/christmas/MessageModal";
+import { ORNAMENT_ANCHORS } from "@/components/christmas/treeAnchors";
+import { SiteHeader, type HeaderView } from "@/components/layout/SiteHeader";
 import { CommunityContent } from "@/components/pages/CommunityContent";
 import { GiftExperience } from "@/components/pages/GiftExperience";
 import { MemoriesContent } from "@/components/pages/MemoriesContent";
 import { WriteWishForm } from "@/components/pages/WriteWishForm";
-import { HomepageUI } from "@/components/pages/HomepageUI";
+import { HeroActions } from "@/components/pages/HeroActions";
 import { demoMessages, type WishMessage } from "@/data/demo/messages";
 
 type Panel = "community" | "write" | "memories" | "gift" | "help" | null;
@@ -50,25 +50,30 @@ export function SingleScreenExperience() {
     return () => { window.removeEventListener("keydown", onKeyDown); previousFocus?.focus(); };
   }, [panel]);
 
+  const activeView: HeaderView = panel === "community" || panel === "memories" ? panel : "home";
+  const navigate = (view: HeaderView) => {
+    if (view === "home") { setPanel(null); setMessage(null); return; }
+    setPanel(view);
+  };
+
   return (
     <main className="one-screen" aria-label="The Wish Tree">
-      <BackgroundLayer />
-      <HomepageUI
+      <ChristmasScene>
+        <ChristmasTree messages={demoMessages} onSelect={setMessage} />
+      </ChristmasScene>
+      <SiteHeader
+        active={activeView}
+        wishCount={demoMessages.length}
         soundOn={soundOn}
         onToggleSound={() => setSoundOn((value) => !value)}
+        onNavigate={navigate}
         onOpenHelp={() => setPanel("help")}
-        onOpenCommunity={() => setPanel("community")}
-        onOpenMemories={() => setPanel("memories")}
-        onOpenWrite={() => setPanel("write")}
-        onOpenGift={() => setPanel("gift")}
-        onHome={() => { setPanel(null); setMessage(null); }}
       />
-
-      <section className="tree-world" aria-label="Cây thông điều ước">
-        <div className="tree-stage"><ChristmasTree messages={demoMessages} onSelect={setMessage} /></div>
-        <DecorationsLayer />
-      </section>
-      <SnowEffectsLayer />
+      <HeroActions
+        ornamentCount={Math.min(demoMessages.length, ORNAMENT_ANCHORS.length)}
+        onSendWish={() => setPanel("write")}
+        onOpenGift={() => setPanel("gift")}
+      />
 
       <AnimatePresence>
         {panel && <motion.div className="screen-panel-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) closePanel(); }}>
@@ -85,7 +90,6 @@ export function SingleScreenExperience() {
         </motion.div>}
       </AnimatePresence>
       <AnimatePresence>{message && <MessageModal message={message} onClose={() => setMessage(null)} />}</AnimatePresence>
-      <div className="preview-mark">BẢN XEM TRƯỚC</div>
     </main>
   );
 }

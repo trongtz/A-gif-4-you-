@@ -79,8 +79,6 @@ export function TwinklingStars() {
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     return () => observer.disconnect();
-    // draw only reads refs
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useAnimationFrame((time, delta) => {
