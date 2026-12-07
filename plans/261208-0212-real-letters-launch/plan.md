@@ -40,7 +40,7 @@ Source spec: docs/specs/261208-real-letters-launch.md
 ## Phase 1: Foundational (blocks all slices)
 
 ### T1. P1 schema: letters, deliveries, moderation log, event window, owners
-- acceptance: migration `supabase/migrations/<ts>_letters_core.sql` creates the following.
+- acceptance: migration `supabase/migrations/<ts>_letters_core.sql` creates the following, in a `private` schema that the Data API does not expose (decided at build: a third wall on top of RLS and no grants).
   - **`letters`:**
     - `body` must be 10–500 characters after trimming.
     - `status` is one of `pending`, `approved`, `rejected`, `hidden`.
@@ -299,7 +299,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 | Task | Phase | Status |
 |---|---|---|
 | T0 Local stack, deps, test runner | Setup | ✅ |
-| T1 P1 schema | Foundational | ⬜ |
+| T1 P1 schema | Foundational | ✅ |
 | T2 Server plumbing, proxy, ensureVisitor | Foundational | ⬜ |
 | T3 Write a letter | P1 | ⬜ |
 | T4 Owner sign-in `risk: auth` | P1 | ⬜ |
