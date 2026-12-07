@@ -78,6 +78,6 @@ export function GiftExperience() {
       <div className="gift-bottom-note"><Gift size={14} /> Mỗi món quà là một lời nhắn ẩn danh từ một người lạ.</div>
     </section>
     {showNote && <div className="demo-notice identity-note" role="note"><span className="notice-spark">✦</span> Những món quà bạn đã nhận chỉ được lưu trên trình duyệt này. Xoá dữ liệu trình duyệt sẽ mất chúng. <button className="text-button" onClick={dismissNote}>Đã hiểu</button></div>}
-    <AnimatePresence>{showMessage && phase === "revealed" && message && <MessageModal message={message} reveal social={false} onClose={() => setShowMessage(false)} />}</AnimatePresence>
+    <AnimatePresence>{showMessage && phase === "revealed" && message && <MessageModal message={message} reveal letterId={message.id} onClose={() => setShowMessage(false)} />}</AnimatePresence>
   </>;
 }

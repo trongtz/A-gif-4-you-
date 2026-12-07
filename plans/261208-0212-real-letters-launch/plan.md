@@ -268,8 +268,9 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 | `hide_letter` (owner) | `{ id: uuid }` | `{ ok:true }` | `forbidden`, `not_found`, `invalid_transition` |
 | `event_window` (anyone, added in T9 for the closed state) | — | `{ opens_at, closes_at }` (ISO) | — |
 | `set_event_window` (owner) | `{ opens_at, closes_at }` (ISO, with offset) | `{ ok:true }` | `forbidden`, `invalid_range` |
-| `toggle_heart` | `{ letter_id }` | `{ hearted: bool, hearts: int }` | `not_readable` |
-| `toggle_save` | `{ letter_id }` | `{ saved: bool }` | `not_readable` |
+| `set_heart` (T12: replaces toggle_heart; idempotent) | `{ letter, on: bool }` | `{ hearts: int, hearted: bool }` | `not_readable` (removing your own heart is always allowed) |
+| `set_save` (T12: replaces toggle_save; idempotent) | `{ letter, on: bool }` | `{ saved: bool }` | `not_readable` (same) |
+| `letter_state` (T12, anyone who can read) | `{ letter }` | `{ hearts: int, hearted: bool, saved: bool }` | `not_readable` |
 | `add_reply` | `{ letter_id, body }` | `{ ok:true, status:'pending' }` | `not_readable`, `too_short`, `too_long`, `rate_limited` |
 | `delete_my_reply` | `{ id }` | `{ ok:true }` | `not_found` |
 | `list_replies` | `{ letter_id }` | `[{ id, body, created_at }]` (approved only) | `not_readable` |
@@ -314,7 +315,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T9 Event window | P1 | ✅ |
 | T10 P1 leak probe | P1 | ✅ |
 | T11 P2 schema, reader rights | P2 | ✅ |
-| T12 Hearts and saves | P2 | ⬜ |
+| T12 Hearts and saves | P2 | ✅ |
 | T13 Replies with moderation | P2 | ⬜ |
 | T14 Community top 50 | P2 | ⬜ |
 | T15 Memories | P2 | ⬜ |
