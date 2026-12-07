@@ -21,8 +21,8 @@ type Panel = "community" | "write" | "memories" | "gift" | "help" | null;
 const panelInfo: Record<Exclude<Panel, null>, { eyebrow: string; title: string }> = {
   community: { eyebrow: "NHỮNG ĐIỀU ƯỚC ĐANG NỞ", title: "Lời nhắn từ khu rừng" },
   write: { eyebrow: "TREO MỘT ĐIỀU ƯỚC", title: "Gửi chút ấm áp đi xa" },
-  memories: { eyebrow: "MY LITTLE MEMORIES", title: "Những điều muốn giữ" },
-  gift: { eyebrow: "PICK A GIFT", title: "Một món quà cho bạn" },
+  memories: { eyebrow: "NHỮNG KỶ NIỆM NHỎ", title: "Những điều muốn giữ" },
+  gift: { eyebrow: "CHỌN MỘT MÓN QUÀ", title: "Một món quà cho bạn" },
   help: { eyebrow: "CHÀO MỪNG ĐẾN VỚI KHU RỪNG", title: "Một chút tử tế, chuyền tay nhau" },
 };
 

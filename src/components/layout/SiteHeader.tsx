@@ -15,9 +15,9 @@ type Props = {
 };
 
 const NAV: { view: HeaderView; label: string }[] = [
-  { view: "home", label: "Home" },
-  { view: "community", label: "Community" },
-  { view: "memories", label: "Memories" },
+  { view: "home", label: "Trang chủ" },
+  { view: "community", label: "Cộng đồng" },
+  { view: "memories", label: "Kỷ niệm" },
 ];
 
 const countFormat = new Intl.NumberFormat("vi-VN");

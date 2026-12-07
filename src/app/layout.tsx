@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Wish Tree — A little wish, a little warmth",
+  title: "The Wish Tree — Một điều ước nhỏ, một chút ấm áp",
   description: "Một khu rừng Giáng Sinh nhỏ để những điều ước và lời tử tế tìm thấy nhau.",
 };
 

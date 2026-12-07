@@ -19,7 +19,7 @@ const SPARKS = Array.from({ length: 12 }, (_, i) => {
 const at = (delay: number, duration: number, ease: Transition["ease"] = [0.2, 0.7, 0.2, 1]): Transition => ({ delay, duration, ease });
 
 /**
- * The gift in the "Open a Gift" panel, drawn in the same recipe as gift-1.svg but
+ * The gift in the "Mở một món quà" panel, drawn in the same recipe as gift-1.svg but
  * with a separable lid, ribbon and bow: shake → ribbon unties → lid lifts → light bursts.
  */
 export function GiftOpeningAnimation({ phase, reduced, onOpen }: Props) {
