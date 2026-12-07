@@ -75,9 +75,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .demo-notice { display: flex; align-items: center; gap: 8px; justify-content: center; color: #718292; font-size: 9px; line-height: 1.6; text-align: center; padding: 18px 8px 4px; }
 .notice-spark { color: #d5b86e; }
 .memory-tabs { display: flex; justify-content: center; gap: 7px; border-bottom: 1px solid rgba(226,231,233,.12); padding-bottom: 16px; margin-bottom: 15px; }
-.memory-tabs button { background: transparent; border: 1px solid transparent; border-radius: 3px; color: #9eabb7; padding: 10px 15px; display: flex; gap: 8px; align-items: center; font-size: 10px; cursor: pointer; }
+.memory-tabs button { background: transparent; border: 1px solid transparent; border-radius: 3px; color: #9eabb7; padding: 10px 15px; display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
 .memory-tabs button.memory-tab-active { color: #e5ca83; background: rgba(222,187,109,.08); border-color: rgba(228,195,121,.3); }
-.memory-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8293a1; font-size: 10px; margin: 0 0 23px; }
+.memory-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; color: #a3b0bc; font-size: 13px; margin: 0 0 23px; }
 .privacy-dot { width: 5px; height: 5px; border-radius: 50%; background: #8baa8c; box-shadow: 0 0 8px rgba(139,170,140,.42); }
 
 /* Write form */
@@ -174,7 +174,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .screen-panel .demo-notice { padding-top: 7px; font-size: 8px; }
 .community-pagination { display: flex; align-items: center; justify-content: center; gap: 19px; padding: 10px 0 2px; color: #b3bfca; font-size: 13px; }
 .community-pagination button { border: 1px solid rgba(225,228,218,.16); border-radius: 3px; color: #d7c17d; background: rgba(230,209,153,.04); padding: 8px 14px; font-size: 13px; cursor: pointer; }.community-pagination button:disabled { opacity: .35; cursor: default; }
-.screen-panel .memory-tabs { margin: 5px 0 9px; padding-bottom: 9px; gap: 3px; }.screen-panel .memory-tabs button { padding: 8px 11px; font-size: 8px; }.screen-panel .memory-privacy { margin-bottom: 12px; font-size: 8px; }
+.screen-panel .memory-tabs { margin: 5px 0 9px; padding-bottom: 9px; gap: 3px; }.screen-panel .memory-tabs button { padding: 8px 11px; font-size: 13px; }.screen-panel .memory-privacy { margin-bottom: 12px; font-size: 12px; }
 .screen-panel .wish-form, .screen-panel .submitted-card { width: 100%; max-width: none; margin: 0; padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .screen-panel .wish-form textarea { min-height: 76px; max-height: 100px; padding: 9px 10px; font-size: 13px; line-height: 1.45; }.screen-panel .textarea-meta { font-size: 7px; padding-top: 4px; }.screen-panel .form-error { min-height: 0; padding-top: 2px; font-size: 8px; }
 .screen-panel .anonymous-check { margin-top: 10px; padding-top: 8px; font-size: 8px; }.screen-panel .anonymous-check small { margin-top: 2px; font-size: 7px; }.screen-panel .fake-checkbox { width: 14px; height: 14px; }
@@ -187,7 +187,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .content-page { padding: 119px 20px 66px; }.page-intro { margin-bottom: 32px; }.page-intro h1 { font-size: clamp(39px, 11vw, 56px); margin: 16px 0 10px; }.page-intro p { font-size: 11px; max-width: 350px; }
   .community-controls { align-items: flex-start; flex-direction: column; gap: 10px; }.category-filters { gap: 3px; }.category-filters button { padding: 7px 9px; font-size: 9px; }.sort-select { align-self: flex-end; }
   .wish-grid { grid-template-columns: 1fr; gap: 11px; }.wish-card { min-height: 190px; padding: 17px 17px 13px; }.wish-card-quote { font-size: 16px; margin: 15px 0 10px; }
-  .memory-tabs { justify-content: flex-start; overflow-x: auto; }.memory-tabs button { white-space: nowrap; padding: 9px 11px; font-size: 9px; }.memory-privacy { font-size: 9px; }
+  .memory-tabs { justify-content: flex-start; overflow-x: auto; }.memory-tabs button { white-space: nowrap; padding: 9px 11px; font-size: 13px; }.memory-privacy { font-size: 12px; }
   .wish-form, .submitted-card { padding: 23px 18px; }.wish-form textarea { min-height: 125px; font-size: 15px; }.textarea-meta { font-size: 8px; }
   .gift-page { min-height: 820px; }.gift-experience { min-height: 390px; }.gift-opener { width: 165px; }.gift-instruction h2 { font-size: 24px; }.gift-bottom-note { width: 100%; justify-content: center; bottom: 13px; font-size: 8px; }
   .wish-modal { padding: 38px 22px 24px; }.wish-modal h2 { font-size: 25px; }.modal-message { font-size: 15px; }.modal-social-row { gap: 15px; }.social-action { font-size: 13px; }
@@ -198,7 +198,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .panel-topline { font-size: 7px; }.panel-topline button { width: 26px; height: 26px; }.screen-panel > h2:not(.sr-only) { font-size: 23px; margin: 2px 0 10px; }
   .screen-panel .community-controls { display: block; padding-bottom: 6px; margin-bottom: 7px; }.screen-panel .category-filters { display: flex; flex-wrap: wrap; overflow: visible; }.screen-panel .category-filters button { padding: 4px 6px; font-size: 7px; white-space: nowrap; }.screen-panel .sort-select { justify-content: flex-end; margin-top: 4px; }
   .screen-panel .wish-card { padding: 8px 10px 7px; }.screen-panel .wish-card-quote { font-size: 14px; line-height: 1.45; margin: 6px 0 4px; }.screen-panel .wish-card-author { display: none; }.screen-panel .wish-card-footer { padding-top: 5px; }.screen-panel .community-pagination { padding-top: 6px; }
-  .screen-panel .memory-tabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }.screen-panel .memory-tabs button { justify-content: center; padding: 7px 3px; gap: 4px; font-size: 7px; }.screen-panel .memory-tabs button svg { width: 13px; }
+  .screen-panel .memory-tabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }.screen-panel .memory-tabs button { justify-content: center; padding: 8px 3px; gap: 4px; font-size: 12px; }.screen-panel .memory-tabs button svg { width: 13px; }
   .screen-panel .memory-privacy { margin: 7px 0 9px; }.screen-panel .wish-form { padding-top: 0; }.screen-panel .wish-form textarea { min-height: 68px; max-height: 78px; }
   .screen-panel .anonymous-check { margin-top: 7px; }.screen-panel .form-submit { min-height: 36px; margin-top: 7px; }.screen-panel .moderation-note { display: none; }.screen-panel .form-demo-notice { margin-top: 5px; font-size: 7px; }
   .screen-panel .gift-experience { min-height: 390px; }.screen-panel .gift-opener { width: 160px; }.screen-panel .gift-instruction h2 { font-size: 23px; }.screen-panel .demo-notice { font-size: 7px; }
@@ -257,3 +257,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .reply-form .button { min-height: 38px; gap: 8px; padding: 0 16px; font-size: 13px; }
 .community-intro { margin: 0 0 16px; font-size: 14px; color: #b3bfca; }
 .wish-card-badge { display: inline-block; margin-top: 10px; font-size: 12px; color: #e2c37a; }
+.memory-grid { max-height: 46dvh; overflow-y: auto; padding-right: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .memory-grid { grid-template-columns: 1fr; max-height: 52dvh; } }
