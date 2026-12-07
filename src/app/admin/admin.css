@@ -1,0 +1,11 @@
+.admin-page { min-height: 100vh; padding: 48px 20px; background: var(--navy-deep); color: var(--snow); font-family: var(--sans); }
+.admin-header { max-width: 880px; margin: 0 auto 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.admin-header h1, .admin-card h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 8px 0 0; }
+.admin-card { max-width: 880px; margin: 0 auto; padding: 24px; border: 1px solid rgba(233,210,155,.18); border-radius: 8px; background: rgba(18,41,74,.45); font-size: 15px; line-height: 1.6; }
+.admin-signin { max-width: 380px; margin-top: 10vh; display: flex; flex-direction: column; gap: 14px; }
+.admin-signin label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.admin-signin input { min-height: 44px; padding: 0 12px; border-radius: 4px; border: 1px solid rgba(233,210,155,.25); background: rgba(6,17,36,.7); color: var(--snow); font-size: 15px; }
+.admin-signin input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.admin-page .page-eyebrow { font-size: 11px; }
+.admin-page .button { font-size: 14px; }
+.admin-page .form-error { min-height: 20px; font-size: 13px; }

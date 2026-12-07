@@ -25,3 +25,6 @@ export function noSession(): SupabaseClient {
 export function sql(query: string): string {
   return execFileSync("docker", ["exec", "-i", "supabase_db_wish-tree", "psql", "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-qtA"], { input: query, encoding: "utf8" }).trim();
 }
+
+/** The development-only owner created by supabase/seed.sql. Never exists in production. */
+export const LOCAL_OWNER = { email: "owner@wish-tree.local", password: "local-owner-password" };

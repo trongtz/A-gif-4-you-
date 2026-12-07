@@ -244,7 +244,8 @@ Source spec: docs/specs/261208-real-letters-launch.md
   - Create Supabase staging and production projects.
   - Enable anonymous sign-ins and raise the per-IP anonymous limit (CGNAT).
   - Apply migrations to staging first.
-  - Create the owner's account and its `private.owners` row.
+  - Create the owner's account (dashboard, strong password, minimum length ≥ 12) and its `private.owners` row. Do not run `supabase/seed.sql` there: its owner is local-only.
+  - Note from T4: sign-ups stay enabled because anonymous identities need them, so anyone can also create an email account. Such an account has no more rights than a visitor; only `private.owners` grants moderation.
   - Create the Vercel project with the environment variables (the secret key is never exposed to the browser), and deploy a preview against staging.
   - Run live UAT on the preview: write → approve → gift → heart → reply → Community → Memories → report.
   - Then migrate production and promote.
@@ -295,6 +296,7 @@ Invariant on every row: no `author_id`, `user_id`, `recipient_id`, `reporter_id`
 ## Status
 
 Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 and T18 still need their own sign-off.
+T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and continue T4 → T5 → T9 → T10 → P2, stop at T18).
 
 | Task | Phase | Status |
 |---|---|---|
@@ -302,7 +304,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 | T1 P1 schema | Foundational | ✅ |
 | T2 Server plumbing, proxy, ensureVisitor | Foundational | ✅ |
 | T3 Write a letter | P1 | ✅ |
-| T4 Owner sign-in `risk: auth` | P1 | ⬜ |
+| T4 Owner sign-in `risk: auth` | P1 | ✅ |
 | T5 Moderation queue | P1 | ⬜ |
 | T6 Gift RPC | P1 | ✅ |
 | T7 Gift panel on real data | P1 | ✅ |
