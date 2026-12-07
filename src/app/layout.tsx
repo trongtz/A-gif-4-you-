@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "The Wish Tree — A little wish, a little warmth",
+  description: "Một khu rừng Giáng Sinh nhỏ để những điều ước và lời tử tế tìm thấy nhau.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="vi"><body>{children}</body></html>;
+}
