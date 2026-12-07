@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { decideLetter, hideLetter, type ModerationCode } from "@/app/admin/actions";
+import { decideLetter, decideReply, hideLetter, type ModerationCode } from "@/app/admin/actions";
 
 export type PendingLetter = { id: string; body: string; created_at: string };
 export type ApprovedLetter = { id: string; body: string; approved_at: string; recipient_count: number };
+export type PendingReply = { id: string; body: string; created_at: string; letter_body: string };
 
 const ERRORS: Record<ModerationCode, string> = {
   forbidden: "Phiên đăng nhập đã hết. Hãy tải lại trang và đăng nhập lại.",
@@ -32,8 +33,9 @@ function useItemAction() {
   return { busy, errors, run };
 }
 
-export function ModerationQueue({ pending, approved }: { pending: PendingLetter[]; approved: ApprovedLetter[] }) {
+export function ModerationQueue({ pending, approved, replies }: { pending: PendingLetter[]; approved: ApprovedLetter[]; replies: PendingReply[] }) {
   const queue = useItemAction();
+  const replyQueue = useItemAction();
   const published = useItemAction();
 
   return (
@@ -53,6 +55,27 @@ export function ModerationQueue({ pending, approved }: { pending: PendingLetter[
                 </div>
               </div>
               {queue.errors[letter.id] && <p className="form-error" role="alert">{queue.errors[letter.id]}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="admin-card" aria-labelledby="replies-title">
+        <h2 id="replies-title">Hồi âm chờ duyệt <span className="admin-count">{replies.length}</span></h2>
+        {replies.length === 0 && <p className="admin-empty">Không còn hồi âm nào chờ duyệt.</p>}
+        <ol className="admin-list">
+          {replies.map((reply) => (
+            <li key={reply.id} className="admin-item">
+              <p className="admin-context">Trả lời thư: “{reply.letter_body}”</p>
+              <p className="admin-body">{reply.body}</p>
+              <div className="admin-item-meta">
+                <time dateTime={reply.created_at}>Gửi lúc {WHEN.format(new Date(reply.created_at))}</time>
+                <div className="admin-item-actions">
+                  <button className="button button-gold" disabled={replyQueue.busy === reply.id} onClick={() => replyQueue.run(reply.id, () => decideReply(reply.id, "approve"))}>Duyệt</button>
+                  <button className="button button-quiet" disabled={replyQueue.busy === reply.id} onClick={() => replyQueue.run(reply.id, () => decideReply(reply.id, "reject"))}>Từ chối</button>
+                </div>
+              </div>
+              {replyQueue.errors[reply.id] && <p className="form-error" role="alert">{replyQueue.errors[reply.id]}</p>}
             </li>
           ))}
         </ol>

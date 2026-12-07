@@ -189,7 +189,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .memory-tabs { justify-content: flex-start; overflow-x: auto; }.memory-tabs button { white-space: nowrap; padding: 9px 11px; font-size: 9px; }.memory-privacy { font-size: 9px; }
   .wish-form, .submitted-card { padding: 23px 18px; }.wish-form textarea { min-height: 125px; font-size: 15px; }.textarea-meta { font-size: 8px; }
   .gift-page { min-height: 820px; }.gift-experience { min-height: 390px; }.gift-opener { width: 165px; }.gift-instruction h2 { font-size: 24px; }.gift-bottom-note { width: 100%; justify-content: center; bottom: 13px; font-size: 8px; }
-  .wish-modal { padding: 38px 22px 24px; }.wish-modal h2 { font-size: 25px; }.modal-message { font-size: 15px; }.modal-social-row { gap: 15px; }.social-action { font-size: 8px; }
+  .wish-modal { padding: 38px 22px 24px; }.wish-modal h2 { font-size: 25px; }.modal-message { font-size: 15px; }.modal-social-row { gap: 15px; }.social-action { font-size: 13px; }
 }
 
 @media (max-width: 600px) {
@@ -237,3 +237,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .screen-panel.panel-write { padding: 18px 18px 16px; }
   .screen-panel.panel-write .wish-form textarea { min-height: 130px; font-size: 17px; }
 }
+
+/* Replies under a letter (T13) */
+.replies-panel { overflow: hidden; text-align: left; }
+.letter-replies { padding: 12px 2px 4px; }
+.replies-empty { margin: 0 0 10px; font-size: 13px; color: #9eabb6; text-align: center; }
+.replies-list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 34vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.reply-item { padding: 10px 12px; border-radius: 6px; background: rgba(6,17,36,.5); border: 1px solid rgba(233,210,155,.1); }
+.reply-item p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #eee5d5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply-meta { display: flex; align-items: center; gap: 2px; font-size: 12px; color: #9eabb6; }
+.reply-pending { color: #e2c37a; }
+.reply-delete { margin-left: auto; display: inline-flex; padding: 6px; border: 0; background: none; color: #9eabb6; cursor: pointer; }
+.reply-delete:hover { color: #e28f8e; }
+.reply-form textarea { width: 100%; resize: vertical; min-height: 64px; padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(233,210,155,.22); background: rgba(6,17,36,.6); color: #f4f7fa; font: 14px/1.5 var(--sans); }
+.reply-form textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.reply-form-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.reply-status { font-size: 12px; color: #9eabb6; }
+.reply-form .button { min-height: 38px; gap: 8px; padding: 0 16px; font-size: 13px; }

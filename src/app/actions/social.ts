@@ -52,3 +52,47 @@ export async function setSave(letterId: string, on: boolean): Promise<SaveResult
     return { status: "error" };
   }
 }
+
+export type Reply = { id: string; body: string; createdAt: string; mine: boolean; pending: boolean };
+export type RepliesResult = { status: "ok"; replies: Reply[] } | { status: "not_readable" | "error" };
+export type AddReplyResult = { status: "pending" } | { status: "error"; code: "too_short" | "too_long" | "rate_limited" | "not_readable" | "server" };
+
+/** Approved replies, plus this visitor's own pending ones. Creates no identity. */
+export async function listReplies(letterId: string): Promise<RepliesResult> {
+  if (!UUID.test(letterId)) return { status: "error" };
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc("list_replies", { p_letter: letterId });
+    return read(data, error, (v) => Array.isArray(v.replies)
+      ? { status: "ok" as const, replies: (v.replies as Record<string, unknown>[]).map((r) => ({ id: String(r.id), body: String(r.body), createdAt: String(r.created_at), mine: r.mine === true, pending: r.pending === true })) }
+      : null);
+  } catch {
+    return { status: "error" };
+  }
+}
+
+/** Posts a reply; it waits for the owner before others see it. */
+export async function addReply(letterId: string, body: string): Promise<AddReplyResult> {
+  if (!UUID.test(letterId)) return { status: "error", code: "server" };
+  try {
+    const { supabase } = await ensureVisitor();
+    const { data, error } = await supabase.rpc("add_reply", { p_letter: letterId, p_body: String(body ?? "") });
+    if (error || !data) return { status: "error", code: "server" };
+    const result = data as { ok: boolean; code?: Extract<AddReplyResult, { status: "error" }>["code"] };
+    return result.ok ? { status: "pending" } : { status: "error", code: result.code ?? "server" };
+  } catch {
+    return { status: "error", code: "server" };
+  }
+}
+
+/** Deletes one of this visitor's own replies. */
+export async function deleteMyReply(replyId: string): Promise<{ ok: boolean }> {
+  if (!UUID.test(replyId)) return { ok: false };
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc("delete_my_reply", { p_id: replyId });
+    return { ok: !error && (data as { ok?: boolean } | null)?.ok === true };
+  } catch {
+    return { ok: false };
+  }
+}

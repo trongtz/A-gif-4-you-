@@ -273,7 +273,8 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 | `letter_state` (T12, anyone who can read) | `{ letter }` | `{ hearts: int, hearted: bool, saved: bool }` | `not_readable` |
 | `add_reply` | `{ letter_id, body }` | `{ ok:true, status:'pending' }` | `not_readable`, `too_short`, `too_long`, `rate_limited` |
 | `delete_my_reply` | `{ id }` | `{ ok:true }` | `not_found` |
-| `list_replies` | `{ letter_id }` | `[{ id, body, created_at }]` (approved only) | `not_readable` |
+| `list_replies` | `{ letter }` | `{ ok:true, replies:[{ id, body, created_at, mine: bool, pending: bool }] }` (approved, plus the caller's own pending) | `not_readable` |
+| `list_pending_replies` / `decide_reply` / `hide_reply` (owner, T13) | — / `{ id, decision }` / `{ id }` | `{ ok:true, replies:[{ id, body, created_at, letter_body }] }` / `{ ok:true, status }` / `{ ok:true }` | `forbidden`, `not_found`, `invalid_transition`, `invalid_decision` |
 | `community_top` | — | `[{ id, body, hearts, approved_at }]` (≤ 50) | — |
 | `my_memories` | `{ tab:'received'\|'saved'\|'sent'\|'liked' }` | `[{ id, body, at, status?, recipient_count? }]` | — |
 | `report` | `{ target_type:'letter'\|'reply', target_id }` | `{ ok:true }` | `not_readable`, `daily_limit` |
@@ -316,7 +317,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T10 P1 leak probe | P1 | ✅ |
 | T11 P2 schema, reader rights | P2 | ✅ |
 | T12 Hearts and saves | P2 | ✅ |
-| T13 Replies with moderation | P2 | ⬜ |
+| T13 Replies with moderation | P2 | ✅ |
 | T14 Community top 50 | P2 | ⬜ |
 | T15 Memories | P2 | ⬜ |
 | T16 Reports, admin counts | P2 | ⬜ |

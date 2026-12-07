@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { OwnerSignIn } from "@/components/admin/OwnerSignIn";
 import { EventWindowForm } from "@/components/admin/EventWindowForm";
 import { getEventWindow } from "@/lib/publicStats";
-import { ModerationQueue, type ApprovedLetter, type PendingLetter } from "@/components/admin/ModerationQueue";
+import { ModerationQueue, type ApprovedLetter, type PendingLetter, type PendingReply } from "@/components/admin/ModerationQueue";
 import { signOutOwner } from "./actions";
 import "./admin.css";
 
@@ -15,9 +15,9 @@ export default async function AdminPage() {
   const { data } = await supabase.rpc("is_owner");
   if (data !== true) return <main className="admin-page"><OwnerSignIn /></main>;
 
-  const [pending, approved, eventWindow] = await Promise.all([supabase.rpc("list_pending_letters"), supabase.rpc("list_approved_letters"), getEventWindow()]);
-  const letters = <T,>(result: { data: unknown }) => ((result.data as { ok?: boolean; letters?: T[] } | null)?.letters ?? []);
-  const failed = !(pending.data as { ok?: boolean } | null)?.ok || !(approved.data as { ok?: boolean } | null)?.ok;
+  const [pending, approved, replies, eventWindow] = await Promise.all([supabase.rpc("list_pending_letters"), supabase.rpc("list_approved_letters"), supabase.rpc("list_pending_replies"), getEventWindow()]);
+  const letters = <T,>(result: { data: unknown }, key = "letters") => (((result.data as Record<string, unknown> | null)?.[key] as T[] | undefined) ?? []);
+  const failed = !(pending.data as { ok?: boolean } | null)?.ok || !(approved.data as { ok?: boolean } | null)?.ok || !(replies.data as { ok?: boolean } | null)?.ok;
 
   return (
     <main className="admin-page">
@@ -26,7 +26,7 @@ export default async function AdminPage() {
         <form action={signOutOwner}><button className="button button-quiet" type="submit">Đăng xuất</button></form>
       </header>
       {failed && <p className="admin-card form-error" role="alert">Không tải được danh sách. Tải lại trang để thử lại.</p>}
-      <ModerationQueue pending={letters<PendingLetter>(pending)} approved={letters<ApprovedLetter>(approved)} />
+      <ModerationQueue pending={letters<PendingLetter>(pending)} approved={letters<ApprovedLetter>(approved)} replies={letters<PendingReply>(replies, "replies")} />
       <EventWindowForm current={eventWindow} />
     </main>
   );

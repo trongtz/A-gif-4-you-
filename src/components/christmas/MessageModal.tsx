@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
-import { Bookmark, Heart, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { Bookmark, Heart, MessageCircle, X } from "lucide-react";
+import { LetterReplies } from "./LetterReplies";
 import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
 import { getLetterState, setHeart, setSave } from "@/app/actions/social";
 
@@ -14,6 +15,7 @@ type Social = { hearts: number; hearted: boolean; saved: boolean };
 export function MessageModal({ message, onClose, reveal = false, letterId }: Props) {
   const [social, setSocial] = useState<Social | null>(null);
   const [notice, setNotice] = useState("");
+  const [showReplies, setShowReplies] = useState(false);
   // One request at a time per button: a double-click is one heart, not heart-then-unheart.
   const busy = useRef({ heart: false, save: false });
 
@@ -64,8 +66,10 @@ export function MessageModal({ message, onClose, reveal = false, letterId }: Pro
         <div className="modal-rule"><span /></div>
         {letterId && social && <div className="modal-social-row">
           <button className={`social-action ${social.hearted ? "is-liked" : ""}`} onClick={toggleHeart} aria-pressed={social.hearted} aria-label={social.hearted ? "Bỏ thả tim" : "Thả tim"}><Heart size={18} fill={social.hearted ? "currentColor" : "none"} /><span>{social.hearts}</span></button>
+          <button className="social-action" onClick={() => setShowReplies((value) => !value)} aria-expanded={showReplies}><MessageCircle size={18} /><span>Hồi âm</span></button>
           <button className={`social-action save-action ${social.saved ? "is-saved" : ""}`} onClick={toggleSave} aria-pressed={social.saved}><Bookmark size={18} fill={social.saved ? "currentColor" : "none"} /><span>{social.saved ? "Đã lưu" : "Lưu lại"}</span></button>
         </div>}
+        <AnimatePresence>{letterId && social && showReplies && <motion.div className="replies-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><LetterReplies letterId={letterId} /></motion.div>}</AnimatePresence>
         {notice && <p className="modal-notice" role="status">{notice}</p>}
         <div className="modal-signoff">Gửi đi một chút ấm áp <span>✦</span></div>
       </motion.section>

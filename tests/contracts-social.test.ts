@@ -30,3 +30,25 @@ test("hearts and saves: shapes, idempotence under parallel calls, readers only",
     sql(`update private.letters set status = 'hidden' where id = '${id}'`);
   }
 });
+
+test("replies: shapes over the real API, pending until approved, author-only delete", async () => {
+  const author = await newVisitor();
+  const reader = await newVisitor();
+  const other = await newVisitor();
+  const id = randomUUID();
+  sql(`insert into private.letters (id, author_id, body, status, approved_at) values ('${id}', '${author.id}', 'Thư cho bài kiểm tra hồi âm.', 'approved', now())`);
+  sql(`insert into private.deliveries (letter_id, recipient_id, request_key) values ('${id}', '${reader.id}', gen_random_uuid()), ('${id}', '${other.id}', gen_random_uuid())`);
+  try {
+    assert.deepEqual((await reader.client.rpc("add_reply", { p_letter: id, p_body: "Cảm ơn bạn." })).data, { ok: true, status: "pending" });
+    const mine = (await reader.client.rpc("list_replies", { p_letter: id })).data as { ok: boolean; replies: Record<string, unknown>[] };
+    assert.equal(mine.ok, true);
+    assert.deepEqual(Object.keys(mine.replies[0]).sort(), ["body", "created_at", "id", "mine", "pending"]);
+    assert.equal(mine.replies[0].mine, true);
+    assert.equal(mine.replies[0].pending, true);
+    assert.deepEqual((await other.client.rpc("list_replies", { p_letter: id })).data, { ok: true, replies: [] });
+    assert.deepEqual((await other.client.rpc("delete_my_reply", { p_id: mine.replies[0].id })).data, { ok: false, code: "not_found" });
+    assert.deepEqual((await reader.client.rpc("delete_my_reply", { p_id: mine.replies[0].id })).data, { ok: true });
+  } finally {
+    sql(`update private.letters set status = 'hidden' where id = '${id}'`);
+  }
+});
