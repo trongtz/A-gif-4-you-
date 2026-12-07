@@ -1,8 +1,8 @@
 # STATE
 
 ## Now
-Spec V1 written: docs/specs/261208-real-letters-launch.md (real multi-user letters on Supabase + Vercel; P1 write/moderate/gift, P2 social). Status: proposed, 0 open clarifications.
-Next: /agl-plan from that spec. Risk gates ahead: owner auth, Supabase/Vercel setup + secrets, first migration.
+Plan ready: plans/261208-0212-real-letters-launch/plan.md (19 tasks, from spec docs/specs/261208-real-letters-launch.md). Awaiting owner approval for /agl-build auto.
+Prereq: Docker Desktop running. Hard stops: T4 (auth), T18 (secrets/deploy/irreversible).
 
 ## Backlog
 - Christmas World homepage — done (plans/261208-0007-christmas-world-homepage).
