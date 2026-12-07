@@ -96,3 +96,20 @@ export async function deleteMyReply(replyId: string): Promise<{ ok: boolean }> {
     return { ok: false };
   }
 }
+
+export type ReportResult = { status: "ok" | "not_readable" | "daily_limit" | "error" };
+
+/** Reports a letter or reply to the owner. The reporter is never shown to anyone. */
+export async function reportContent(targetType: "letter" | "reply", targetId: string): Promise<ReportResult> {
+  if (!UUID.test(targetId) || (targetType !== "letter" && targetType !== "reply")) return { status: "error" };
+  try {
+    const { supabase } = await ensureVisitor();
+    const { data, error } = await supabase.rpc("report", { p_target_type: targetType, p_target_id: targetId });
+    if (error || !data) return { status: "error" };
+    const result = data as { ok: boolean; code?: string };
+    if (result.ok) return { status: "ok" };
+    return { status: result.code === "not_readable" || result.code === "daily_limit" ? result.code : "error" };
+  } catch {
+    return { status: "error" };
+  }
+}

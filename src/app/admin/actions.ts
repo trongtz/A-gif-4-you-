@@ -40,7 +40,7 @@ export type ModerationCode = "forbidden" | "not_found" | "invalid_transition" | 
 export type ModerationResult = { ok: true } | { ok: false; code: ModerationCode };
 
 /** Runs one owner RPC; the database checks the owner and the transition. */
-async function moderate(fn: "decide_letter" | "hide_letter" | "decide_reply" | "hide_reply", args: Record<string, string>): Promise<ModerationResult> {
+async function moderate(fn: "decide_letter" | "hide_letter" | "decide_reply" | "hide_reply" | "resolve_report", args: Record<string, string>): Promise<ModerationResult> {
   try {
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.rpc(fn, args);
@@ -86,4 +86,8 @@ export async function setEventWindow(_previous: EventWindowState, formData: Form
 
 export async function decideReply(id: string, decision: "approve" | "reject") {
   return moderate("decide_reply", { p_id: id, p_decision: decision });
+}
+
+export async function resolveReport(targetType: "letter" | "reply", targetId: string, action: "hide" | "dismiss") {
+  return moderate("resolve_report", { p_target_type: targetType, p_target_id: targetId, p_action: action });
 }

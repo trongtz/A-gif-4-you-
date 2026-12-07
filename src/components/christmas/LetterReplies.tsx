@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Send, Trash2 } from "lucide-react";
 import { addReply, deleteMyReply, listReplies, type AddReplyResult, type Reply } from "@/app/actions/social";
 import { ANONYMOUS_SIGNATURE } from "@/data/demo/messages";
+import { ReportButton } from "./ReportButton";
 
 const ERRORS: Record<Extract<AddReplyResult, { status: "error" }>["code"], string> = {
   too_short: "Hồi âm cần có ít nhất một ký tự.",
@@ -60,6 +61,7 @@ export function LetterReplies({ letterId }: { letterId: string }) {
           <li key={reply.id} className="reply-item">
             <div className="reply-meta">{ANONYMOUS_SIGNATURE}{reply.mine && <span className="reply-mine"> · của bạn</span>}{reply.pending && <span className="reply-pending"> · Chờ duyệt</span>}
               {reply.mine && <button className="reply-delete" onClick={() => remove(reply.id)} aria-label="Xoá hồi âm của bạn"><Trash2 size={14} /></button>}
+              {!reply.mine && !reply.pending && <ReportButton targetType="reply" targetId={reply.id} compact />}
             </div>
             <p>{reply.body}</p>
           </li>

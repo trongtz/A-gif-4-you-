@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bookmark, Heart, MessageCircle, X } from "lucide-react";
 import { LetterReplies } from "./LetterReplies";
+import { ReportButton } from "./ReportButton";
 import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
 import { getLetterState, setHeart, setSave } from "@/app/actions/social";
 
@@ -72,6 +73,7 @@ export function MessageModal({ message, onClose, reveal = false, letterId }: Pro
         <AnimatePresence>{letterId && social && showReplies && <motion.div className="replies-panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><LetterReplies letterId={letterId} /></motion.div>}</AnimatePresence>
         {notice && <p className="modal-notice" role="status">{notice}</p>}
         <div className="modal-signoff">Gửi đi một chút ấm áp <span>✦</span></div>
+        {letterId && social && <div className="modal-report"><ReportButton targetType="letter" targetId={letterId} /></div>}
       </motion.section>
     </motion.div>
   );
