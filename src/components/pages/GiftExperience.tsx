@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { Gift, Sparkles } from "lucide-react";
 import type { WishMessage } from "@/data/demo/messages";
+import { asMessage } from "@/lib/letterView";
 import { openGift as requestGift } from "@/app/actions/gifts";
-import type { GiftLetter } from "@/lib/giftResult";
 import { MessageModal } from "@/components/christmas/MessageModal";
 import { GIFT_OPEN_MS, GIFT_OPEN_REDUCED_MS, GiftOpeningAnimation } from "@/components/christmas/GiftOpeningAnimation";
 import { usePrefersReducedMotion } from "@/components/christmas/hooks/usePrefersReducedMotion";
@@ -21,15 +21,6 @@ const STATES: Record<"empty" | "closed" | "rate_limited" | "error", { kind: "emp
 };
 
 const NOTE_KEY = "wish-tree:identity-note-seen";
-const ORNAMENTS: WishMessage["ornament"][] = ["gold", "rose", "ice", "berry"];
-const DAY = new Intl.DateTimeFormat("vi-VN", { day: "numeric", month: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
-
-/** Shapes a received letter for the modal; the ornament colour is decoration picked from its id. */
-function asMessage(letter: GiftLetter): WishMessage {
-  const seed = [...letter.id].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  return { id: letter.id, content: letter.body, category: "random", label: "Lời nhắn từ một người lạ", ornament: ORNAMENTS[seed % ORNAMENTS.length], likes: 0, comments: 0, time: DAY.format(new Date(letter.approvedAt)) };
-}
-
 const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 export function GiftExperience() {
@@ -52,7 +43,7 @@ export function GiftExperience() {
     const [result] = await Promise.all([requestGift().catch(() => ({ status: "error" as const })), wait(reduced ? GIFT_OPEN_REDUCED_MS : GIFT_OPEN_MS)]);
     if (!mounted.current) return;
     if (result.status !== "delivered") { setPhase(result.status); return; }
-    setMessage(asMessage(result.letter));
+    setMessage(asMessage({ id: result.letter.id, body: result.letter.body, at: result.letter.approvedAt }));
     setPhase("revealed");
     setShowMessage(true);
     try { if (!window.localStorage.getItem(NOTE_KEY)) setShowNote(true); } catch { /* storage blocked: skip the note */ }

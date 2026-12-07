@@ -275,7 +275,7 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 | `delete_my_reply` | `{ id }` | `{ ok:true }` | `not_found` |
 | `list_replies` | `{ letter }` | `{ ok:true, replies:[{ id, body, created_at, mine: bool, pending: bool }] }` (approved, plus the caller's own pending) | `not_readable` |
 | `list_pending_replies` / `decide_reply` / `hide_reply` (owner, T13) | — / `{ id, decision }` / `{ id }` | `{ ok:true, replies:[{ id, body, created_at, letter_body }] }` / `{ ok:true, status }` / `{ ok:true }` | `forbidden`, `not_found`, `invalid_transition`, `invalid_decision` |
-| `community_top` | — | `[{ id, body, hearts, approved_at }]` (≤ 50) | — |
+| `community_top` | — | `{ ok:true, letters:[{ id, body, hearts, approved_at }] }` (≤ 50) | — |
 | `my_memories` | `{ tab:'received'\|'saved'\|'sent'\|'liked' }` | `[{ id, body, at, status?, recipient_count? }]` | — |
 | `report` | `{ target_type:'letter'\|'reply', target_id }` | `{ ok:true }` | `not_readable`, `daily_limit` |
 | owner queues and counts | — | lists without any user id; `admin_counts` → `{ pending_letters, pending_replies, open_reports, approved_letters, deliveries }` | `forbidden` |
@@ -318,7 +318,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T11 P2 schema, reader rights | P2 | ✅ |
 | T12 Hearts and saves | P2 | ✅ |
 | T13 Replies with moderation | P2 | ✅ |
-| T14 Community top 50 | P2 | ⬜ |
+| T14 Community top 50 | P2 | ✅ |
 | T15 Memories | P2 | ⬜ |
 | T16 Reports, admin counts | P2 | ⬜ |
 | T17 Clean-up, NFR checks | Polish | ⬜ |

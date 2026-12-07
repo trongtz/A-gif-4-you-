@@ -1,24 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import { Bookmark, Heart, MessageCircle } from "lucide-react";
+import { Heart, MessageCircle } from "lucide-react";
 import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
 
-export function WishCard({ message, onOpen }: { message: WishMessage; onOpen: () => void }) {
-  const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
+/**
+ * A letter as a card. `message.likes` is the real heart count; hearting,
+ * saving and replying happen in the letter itself, which the card opens.
+ * `badge` is an optional status line (e.g. a sent letter's moderation state).
+ */
+export function WishCard({ message, onOpen, badge, showHearts = true }: { message: WishMessage; onOpen?: () => void; badge?: React.ReactNode; showHearts?: boolean }) {
+  const body = <>
+    <div className="wish-card-meta"><span className={`category-pill pill-${message.ornament}`}>{ANONYMOUS_SIGNATURE}</span><span>{message.time}</span></div>
+    <p className="wish-card-quote">“{message.content}”</p>
+    {badge && <span className="wish-card-badge">{badge}</span>}
+  </>;
   return (
     <article className="wish-card">
-      <button className="wish-card-open" onClick={onOpen} aria-label={`Đọc thông điệp: ${message.label}`}>
-        <div className="wish-card-meta"><span className={`category-pill pill-${message.ornament}`}>{message.label}</span><span>{message.time}</span></div>
-        <p className="wish-card-quote">“{message.content}”</p>
-        <span className="wish-card-author">{ANONYMOUS_SIGNATURE}</span>
-      </button>
-      <div className="wish-card-footer">
-        <button className={`card-action ${liked ? "is-liked" : ""}`} onClick={() => setLiked((value) => !value)} aria-pressed={liked}><Heart size={16} fill={liked ? "currentColor" : "none"} />{message.likes + Number(liked)}</button>
-        <button className="card-action" onClick={onOpen}><MessageCircle size={16} />{message.comments}</button>
-        <button className={`card-action card-save ${saved ? "is-saved" : ""}`} onClick={() => setSaved((value) => !value)} aria-label={saved ? "Bỏ lưu" : "Lưu thông điệp"} aria-pressed={saved}><Bookmark size={16} fill={saved ? "currentColor" : "none"} /></button>
-      </div>
+      {onOpen ? <button className="wish-card-open" onClick={onOpen} aria-label={`Đọc lời nhắn: ${message.content.slice(0, 40)}`}>{body}</button> : <div className="wish-card-open">{body}</div>}
+      {(showHearts || onOpen) && <div className="wish-card-footer">
+        {showHearts && <span className="card-action card-hearts" aria-label={`${message.likes} lượt thả tim`}><Heart size={16} fill={message.likes > 0 ? "currentColor" : "none"} />{message.likes}</span>}
+        {onOpen && <button className="card-action" onClick={onOpen}><MessageCircle size={16} />Đọc và hồi âm</button>}
+      </div>}
     </article>
   );
 }
