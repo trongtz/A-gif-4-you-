@@ -306,7 +306,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 | T5 Moderation queue | P1 | ⬜ |
 | T6 Gift RPC | P1 | ✅ |
 | T7 Gift panel on real data | P1 | ✅ |
-| T8 Decorative ornaments, real counter | P1 | ⬜ |
+| T8 Decorative ornaments, real counter | P1 | ✅ |
 | T9 Event window | P1 | ⬜ |
 | T10 P1 leak probe | P1 | ⬜ |
 | T11 P2 schema, reader rights | P2 | ⬜ |

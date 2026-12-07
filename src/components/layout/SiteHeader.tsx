@@ -7,7 +7,8 @@ export type HeaderView = "home" | "community" | "memories";
 
 type Props = {
   active: HeaderView;
-  wishCount: number;
+  /** Approved letters on the tree; null hides the counter rather than show a wrong number. */
+  wishCount: number | null;
   soundOn: boolean;
   onToggleSound: () => void;
   onNavigate: (view: HeaderView) => void;
@@ -43,11 +44,11 @@ export function SiteHeader({ active, wishCount, soundOn, onToggleSound, onNaviga
       </nav>
 
       <div className="site-tools">
-        <div className="wish-counter" aria-label={`${wishCount} lời chúc trên cây`}>
+        {wishCount !== null && <div className="wish-counter" aria-label={`${countFormat.format(wishCount)} lời nhắn trên cây`}>
           <span className="wish-counter-spark" aria-hidden="true">✦</span>
           <b>{countFormat.format(wishCount)}</b>
-          <span>lời chúc</span>
-        </div>
+          <span>lời nhắn</span>
+        </div>}
         <button type="button" className="round-tool tool-help" onClick={onOpenHelp} aria-label="Hướng dẫn" title="Hướng dẫn"><CircleHelp size={17} /></button>
         <button type="button" className={`round-tool${soundOn ? " is-on" : ""}`} onClick={onToggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Tắt âm thanh" : "Bật âm thanh"} title={soundOn ? "Tắt âm thanh" : "Bật âm thanh"}>
           {soundOn ? <Music2 size={17} /> : <VolumeX size={17} />}

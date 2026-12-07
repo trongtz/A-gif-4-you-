@@ -1,14 +1,14 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- static SVG illustrations */
-import type { WishMessage } from "@/data/demo/messages";
 import { ChristmasLights } from "./ChristmasLights";
 import { HangingGift } from "./HangingGift";
 import { TreeOrnament } from "./TreeOrnament";
 import { GIFT_ART } from "./sceneLayout";
 import { HANGER_ANCHORS, ORNAMENT_ANCHORS, STAR_ANCHOR } from "./treeAnchors";
 
-type Props = { messages: WishMessage[]; onSelect: (message: WishMessage) => void };
+/** Bauble colours in anchor order, mixed so no two neighbours match. */
+const ORNAMENT_COLOURS = ["gold", "rose", "ice", "berry", "gold", "ice", "rose", "berry", "ice", "gold", "berry", "rose"] as const;
 
 const HANGER_ART = { gift: [GIFT_ART[0], GIFT_ART[4], GIFT_ART[1]], bell: ["/assets/christmas/bell.svg"], stocking: ["/assets/christmas/stocking.svg"] };
 const HANGERS = HANGER_ANCHORS.map((hanger, index) => {
@@ -26,8 +26,8 @@ const FLOOR_GIFTS = [
   { src: GIFT_ART[4], className: "floor-gift fg-5" },
 ];
 
-/** The hero: the wish tree, with message ornaments one per wish (up to the anchors available). */
-export function ChristmasTree({ messages, onSelect }: Props) {
+/** The hero: the wish tree. Its baubles are decoration; letters travel only as gifts. */
+export function ChristmasTree() {
   return (
     <div className="tree-stage">
       <div className="tree-halo" aria-hidden="true" />
@@ -42,9 +42,9 @@ export function ChristmasTree({ messages, onSelect }: Props) {
         <div className="tree-floor" aria-hidden="true">
           {FLOOR_GIFTS.map((gift) => <img key={gift.className} className={gift.className} src={gift.src} alt="" draggable={false} />)}
         </div>
-        <div className="tree-ornaments" role="group" aria-label="Những quả châu lời nhắn">
-          {messages.slice(0, ORNAMENT_ANCHORS.length).map((message, index) => (
-            <TreeOrnament key={message.id} message={message} anchor={ORNAMENT_ANCHORS[index]} index={index} onSelect={onSelect} />
+        <div className="tree-ornaments" aria-hidden="true">
+          {ORNAMENT_ANCHORS.map((anchor, index) => (
+            <TreeOrnament key={index} colour={ORNAMENT_COLOURS[index % ORNAMENT_COLOURS.length]} anchor={anchor} index={index} />
           ))}
         </div>
       </div>

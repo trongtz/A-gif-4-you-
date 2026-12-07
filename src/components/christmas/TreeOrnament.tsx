@@ -1,22 +1,19 @@
 /* eslint-disable @next/next/no-img-element -- static SVG illustration */
-import type { WishMessage } from "@/data/demo/messages";
 import { ORNAMENT_ART } from "./sceneLayout";
 import type { TreePoint } from "./treeAnchors";
 
-type Props = { message: WishMessage; anchor: TreePoint; index: number; onSelect: (message: WishMessage) => void };
+type Colour = keyof typeof ORNAMENT_ART;
+type Props = { colour: Colour; anchor: TreePoint; index: number };
 
-/** A message ornament hanging from a branch tip. Clicking it opens that message. */
-export function TreeOrnament({ message, anchor, index, onSelect }: Props) {
+/** A bauble swinging from a branch tip. Decoration only: letters are read by opening a gift. */
+export function TreeOrnament({ colour, anchor, index }: Props) {
   return (
-    <button
-      type="button"
-      className={`tree-ornament ornament-${message.ornament}`}
+    <span
+      className={`tree-ornament ornament-${colour}`}
       style={{ left: `${anchor.x}%`, top: `${anchor.y}%`, animationDuration: `${3.6 + (index % 4) * 0.55}s`, animationDelay: `${-index * 0.7}s` }}
-      onClick={() => onSelect(message)}
-      aria-label={`Mở lời nhắn: ${message.label}`}
+      aria-hidden="true"
     >
-      <img src={ORNAMENT_ART[message.ornament]} alt="" draggable={false} />
-      <span className="ornament-tag" aria-hidden="true">{message.label}</span>
-    </button>
+      <img src={ORNAMENT_ART[colour]} alt="" draggable={false} />
+    </span>
   );
 }

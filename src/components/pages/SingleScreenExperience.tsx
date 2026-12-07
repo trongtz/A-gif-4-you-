@@ -5,8 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Heart, Send, X } from "lucide-react";
 import { ChristmasScene } from "@/components/christmas/ChristmasScene";
 import { ChristmasTree } from "@/components/christmas/ChristmasTree";
-import { MessageModal } from "@/components/christmas/MessageModal";
-import { ORNAMENT_ANCHORS } from "@/components/christmas/treeAnchors";
 import { useAmbientSound } from "@/components/christmas/useAmbientSound";
 import { SiteHeader, type HeaderView } from "@/components/layout/SiteHeader";
 import { CommunityContent } from "@/components/pages/CommunityContent";
@@ -14,7 +12,6 @@ import { GiftExperience } from "@/components/pages/GiftExperience";
 import { MemoriesContent } from "@/components/pages/MemoriesContent";
 import { WriteWishForm } from "@/components/pages/WriteWishForm";
 import { HeroActions } from "@/components/pages/HeroActions";
-import { demoMessages, type WishMessage } from "@/data/demo/messages";
 
 type Panel = "community" | "write" | "memories" | "gift" | "help" | null;
 
@@ -26,9 +23,9 @@ const panelInfo: Record<Exclude<Panel, null>, { eyebrow: string; title: string }
   help: { eyebrow: "CHÀO MỪNG ĐẾN VỚI KHU RỪNG", title: "Một chút tử tế, chuyền tay nhau" },
 };
 
-export function SingleScreenExperience() {
+/** approvedLetters: the real count of letters on the tree, or null when it could not be read. */
+export function SingleScreenExperience({ approvedLetters }: { approvedLetters: number | null }) {
   const [panel, setPanel] = useState<Panel>(null);
-  const [message, setMessage] = useState<WishMessage | null>(null);
   const [soundOn, setSoundOn] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   useAmbientSound(soundOn);
@@ -54,25 +51,25 @@ export function SingleScreenExperience() {
 
   const activeView: HeaderView = panel === "community" || panel === "memories" ? panel : "home";
   const navigate = (view: HeaderView) => {
-    if (view === "home") { setPanel(null); setMessage(null); return; }
+    if (view === "home") { setPanel(null); return; }
     setPanel(view);
   };
 
   return (
     <main className="one-screen" aria-label="The Wish Tree">
-      <ChristmasScene paused={panel !== null || message !== null}>
-        <ChristmasTree messages={demoMessages} onSelect={setMessage} />
+      <ChristmasScene paused={panel !== null}>
+        <ChristmasTree />
       </ChristmasScene>
       <SiteHeader
         active={activeView}
-        wishCount={demoMessages.length}
+        wishCount={approvedLetters}
         soundOn={soundOn}
         onToggleSound={() => setSoundOn((value) => !value)}
         onNavigate={navigate}
         onOpenHelp={() => setPanel("help")}
       />
       <HeroActions
-        ornamentCount={Math.min(demoMessages.length, ORNAMENT_ANCHORS.length)}
+        letterCount={approvedLetters}
         onSendWish={() => setPanel("write")}
         onOpenGift={() => setPanel("gift")}
       />
@@ -87,11 +84,10 @@ export function SingleScreenExperience() {
             {panel === "write" && <WriteWishForm />}
             {panel === "memories" && <MemoriesContent />}
             {panel === "gift" && <GiftExperience />}
-            {panel === "help" && <div className="help-copy"><p>Chọn một quả châu để đọc lời nhắn. Gửi đi điều bạn muốn trao, hoặc mở một món quà từ người lạ.</p><div className="help-actions"><button onClick={() => setPanel("write")}><Send size={15} /> Gửi một lời nhắn</button><button onClick={() => setPanel("gift")}><Heart size={15} /> Nhận lời nhắn</button></div><small>Những lời nhắn được kiểm duyệt trước khi xuất hiện công khai.</small></div>}
+            {panel === "help" && <div className="help-copy"><p>Gửi đi điều bạn muốn trao, hoặc mở một món quà để đọc lời nhắn từ một người lạ.</p><div className="help-actions"><button onClick={() => setPanel("write")}><Send size={15} /> Gửi một lời nhắn</button><button onClick={() => setPanel("gift")}><Heart size={15} /> Nhận lời nhắn</button></div><small>Những lời nhắn được kiểm duyệt trước khi xuất hiện công khai.</small></div>}
           </motion.section>
         </motion.div>}
       </AnimatePresence>
-      <AnimatePresence>{message && <MessageModal message={message} onClose={() => setMessage(null)} />}</AnimatePresence>
     </main>
   );
 }
