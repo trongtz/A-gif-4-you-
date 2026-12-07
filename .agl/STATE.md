@@ -1,8 +1,8 @@
 # STATE
 
 ## Now
-Plan ready: plans/261208-0212-real-letters-launch/plan.md (19 tasks, from spec docs/specs/261208-real-letters-launch.md). Awaiting owner approval for /agl-build auto.
-Prereq: Docker Desktop running. Hard stops: T4 (auth), T18 (secrets/deploy/irreversible).
+Building plans/261208-0212-real-letters-launch/plan.md (/agl-build auto, approved "2 go" 2026-12-08). Done: T0–T3, T6, T7. Next: T8, then hard stop at T4 (auth).
+Prereq: Docker Desktop running (local Supabase stack). Hard stops: T4 (auth), T18 (secrets/deploy/irreversible).
 
 ## Backlog
 - Christmas World homepage — done (plans/261208-0007-christmas-world-homepage).
