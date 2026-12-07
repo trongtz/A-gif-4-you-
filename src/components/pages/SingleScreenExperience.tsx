@@ -20,7 +20,7 @@ type Panel = "community" | "write" | "memories" | "gift" | "help" | null;
 
 const panelInfo: Record<Exclude<Panel, null>, { eyebrow: string; title: string }> = {
   community: { eyebrow: "NHỮNG ĐIỀU ƯỚC ĐANG NỞ", title: "Lời nhắn từ khu rừng" },
-  write: { eyebrow: "TREO MỘT ĐIỀU ƯỚC", title: "Gửi chút ấm áp đi xa" },
+  write: { eyebrow: "TREO MỘT LỜI NHẮN", title: "Gửi chút ấm áp đi xa" },
   memories: { eyebrow: "NHỮNG KỶ NIỆM NHỎ", title: "Những điều muốn giữ" },
   gift: { eyebrow: "CHỌN MỘT MÓN QUÀ", title: "Một món quà cho bạn" },
   help: { eyebrow: "CHÀO MỪNG ĐẾN VỚI KHU RỪNG", title: "Một chút tử tế, chuyền tay nhau" },
@@ -87,7 +87,7 @@ export function SingleScreenExperience() {
             {panel === "write" && <WriteWishForm />}
             {panel === "memories" && <MemoriesContent />}
             {panel === "gift" && <GiftExperience />}
-            {panel === "help" && <div className="help-copy"><p>Chọn một quả châu để đọc lời nhắn. Gửi đi điều bạn muốn trao, hoặc mở một món quà từ người lạ.</p><div className="help-actions"><button onClick={() => setPanel("write")}><Send size={15} /> Gửi một điều ước</button><button onClick={() => setPanel("gift")}><Heart size={15} /> Nhận lời nhắn</button></div><small>Những lời nhắn được kiểm duyệt trước khi xuất hiện công khai.</small></div>}
+            {panel === "help" && <div className="help-copy"><p>Chọn một quả châu để đọc lời nhắn. Gửi đi điều bạn muốn trao, hoặc mở một món quà từ người lạ.</p><div className="help-actions"><button onClick={() => setPanel("write")}><Send size={15} /> Gửi một lời nhắn</button><button onClick={() => setPanel("gift")}><Heart size={15} /> Nhận lời nhắn</button></div><small>Những lời nhắn được kiểm duyệt trước khi xuất hiện công khai.</small></div>}
           </motion.section>
         </motion.div>}
       </AnimatePresence>
