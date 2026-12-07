@@ -159,6 +159,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .kicker-star { margin-right: 7px; }
 .modal-ornament { position: relative; width: 43px; height: 43px; border-radius: 50%; margin: 0 auto 17px; box-shadow: inset -6px -7px 9px rgba(0,0,0,.35), inset 4px 4px 6px rgba(255,255,255,.55), 0 0 26px currentColor; }
 .modal-ornament > span { position: absolute; top: -4px; left: 43%; width: 14%; height: 6px; background: #d5c69b; border-radius: 2px 2px 0 0; }
+.modal-ornament.ornament-gold { background: radial-gradient(circle at 32% 27%, #fff0bd, #f0c466 34%, #a97435 100%); color: #f3cf7a; }.modal-ornament.ornament-rose { background: radial-gradient(circle at 32% 27%, #f6d9cd, #c98279 42%, #753d48 100%); color: #d99385; }.modal-ornament.ornament-ice { background: radial-gradient(circle at 32% 27%, #fff, #a8d0dd 42%, #3f7888 100%); color: #9fd7e3; }.modal-ornament.ornament-berry { background: radial-gradient(circle at 32% 27%, #f4c8bd, #a94454 45%, #56243c 100%); color: #df8791; }
 .modal-author { color: #98a6b3; font-size: 9px; }.author-separator { color: #d6b96f; padding: 0 7px; }
 .wish-modal h2 { font: 400 28px/1.2 var(--serif); color: #eee5d3; margin: 9px 0 13px; }
 .modal-message { color: #d6d4ca; font: 400 16px/1.8 var(--serif); margin: 0 auto; max-width: 410px; }
