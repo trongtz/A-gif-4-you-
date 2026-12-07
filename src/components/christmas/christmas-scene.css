@@ -47,3 +47,60 @@ html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: n
 
 /* ── Snowfall (T10) ─────────────────────────────────────────────────────── */
 .snowfall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+/* ── The wish tree (T11) ────────────────────────────────────────────────── */
+.tree-stage { position: absolute; left: 50%; bottom: 2vh; height: min(82vh, 150vw); aspect-ratio: 600 / 820; translate: -50% 0; pointer-events: none;
+  animation: tree-arrive 1.8s cubic-bezier(.2, .7, .2, 1) .35s both; }
+@keyframes tree-arrive { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
+.tree-halo { position: absolute; left: -38%; right: -38%; top: 2%; bottom: -6%;
+  background: radial-gradient(ellipse 48% 52% at 50% 52%, rgba(255, 196, 110, .26), rgba(255, 170, 80, .08) 52%, transparent 74%);
+  animation: breathe 5s ease-in-out infinite alternate; }
+.tree-glow-canvas { position: absolute; left: -30%; top: -10%; width: 160%; height: 120%; }
+.tree-art { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+
+.tree-star { position: absolute; width: 17%; aspect-ratio: 1; translate: -50% -50%; }
+.tree-star img { position: relative; width: 100%; height: 100%; animation: star-pulse 4.5s ease-in-out infinite; }
+.star-rays { position: absolute; inset: -95%; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 224, 150, .2) 0deg 3deg, transparent 3deg 20deg);
+  mask: radial-gradient(circle, #000 8%, transparent 62%); -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%);
+  animation: rays-turn 60s linear infinite; }
+@keyframes star-pulse { 0%, 100% { scale: 1; filter: brightness(1); } 50% { scale: 1.07; filter: brightness(1.18); } }
+@keyframes rays-turn { to { rotate: 360deg; } }
+
+.tree-lights { position: absolute; inset: 0; }
+.tree-bulb { position: absolute; width: 1.55%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffbe8, #ffd27a 45%, #e98f2e); animation: bulb-breathe 3s ease-in-out infinite; }
+.tree-bulb::after { content: ""; position: absolute; inset: -280%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 204, 112, .55), rgba(255, 180, 90, .14) 40%, transparent 68%); }
+.bulb-amber { background: radial-gradient(circle at 40% 35%, #fff2d0, #ffb24d 45%, #c96b1a); }
+.bulb-white { background: radial-gradient(circle at 40% 35%, #ffffff, #fff1cf 50%, #f2c66d); }
+.bulb-hero::after { inset: -420%; }
+.bulb-hero { animation-name: bulb-hero; }
+@keyframes bulb-breathe { 0%, 100% { opacity: .55; scale: .86; } 50% { opacity: 1; scale: 1.05; } }
+@keyframes bulb-hero { 0%, 100% { opacity: .5; scale: .85; } 45% { opacity: 1; scale: 1.3; } 60% { opacity: .92; scale: 1.15; } }
+
+.tree-ornaments { position: absolute; inset: 0; }
+.tree-ornament { position: absolute; width: 7.4%; aspect-ratio: 64 / 84; translate: -50% 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  transform-origin: 50% 0; animation: ornament-swing 4s ease-in-out infinite alternate; }
+.tree-ornament::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.tree-ornament img { display: block; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.2, .8, .2, 1.2), filter .35s ease; transform-origin: 50% 0; }
+.tree-ornament:hover img, .tree-ornament:focus-visible img { transform: scale(1.16); filter: drop-shadow(0 0 10px rgba(255, 214, 140, .75)); }
+.tree-ornament:focus-visible { outline: none; }
+.tree-ornament:focus-visible::before { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ornament-tag { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 4px; padding: 4px 9px; border-radius: 99px; white-space: nowrap; font-size: 11px; letter-spacing: .02em; color: #fdf3da;
+  background: rgba(8, 18, 42, .82); border: 1px solid rgba(240, 210, 140, .35); opacity: 0; pointer-events: none; transition: opacity .25s ease, translate .25s ease; }
+.tree-ornament:hover .ornament-tag, .tree-ornament:focus-visible .ornament-tag { opacity: 1; translate: -50% 0; }
+@keyframes ornament-swing { from { rotate: -3deg; } to { rotate: 3deg; } }
+
+.hanging-item { position: absolute; width: 10%; translate: -50% 0; transform-origin: 50% 0; animation: hang-swing 3.6s ease-in-out infinite alternate; }
+.hanging-bell, .hanging-stocking { width: 6.6%; }
+.hanging-string { display: block; width: 1.3px; height: 0; padding-top: var(--string, 60%); margin: 0 auto -2px; background: linear-gradient(#e9d6a0, #b89a56); opacity: .85; }
+.hanging-item img { display: block; width: 100%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+@keyframes hang-swing { from { rotate: calc(var(--swing-amp, 4deg) * -1); } to { rotate: var(--swing-amp, 4deg); } }
+
+.tree-floor { position: absolute; inset: auto 0 0; height: 16%; }
+.floor-gift { position: absolute; filter: drop-shadow(0 6px 8px rgba(8, 16, 40, .45)); }
+.fg-1 { left: 12%; bottom: 2%; width: 17%; }
+.fg-2 { left: 26%; bottom: 4%; width: 12%; }
+.fg-3 { left: 58%; bottom: 3%; width: 13%; }
+.fg-4 { left: 69%; bottom: 1%; width: 14%; }
+.fg-5 { left: 81%; bottom: 0; width: 11%; }
