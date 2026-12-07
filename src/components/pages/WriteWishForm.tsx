@@ -19,8 +19,7 @@ export function WriteWishForm() {
   if (submitted) return <section className="submitted-card" aria-live="polite"><span className="submitted-icon"><Check size={25} /></span><div className="page-eyebrow">LỜI NHẮN ĐÃ ĐƯỢC GỬI</div><h2>Cảm ơn bạn đã thắp lên một ánh đèn.</h2><p>Trong bản xem trước này, lời nhắn chưa được lưu lên hệ thống. Khi backend được kết nối, lời nhắn sẽ vào hàng chờ kiểm duyệt trước khi xuất hiện trên cây.</p><button className="button button-gold" onClick={() => { setContent(""); setSubmitted(false); }}>Viết thêm một lời nhắn</button></section>;
 
   return <form className="wish-form" onSubmit={submit}>
-    <label className="field-label" htmlFor="wish-content">Lời nhắn của bạn</label>
-    <textarea id="wish-content" value={content} onChange={(event) => { setContent(event.target.value); setError(""); }} minLength={10} maxLength={500} placeholder="Viết ra một điều ước, một lời cảm ơn, hay vài dòng dịu dàng dành cho người lạ…" required rows={6} aria-describedby="wish-help wish-count wish-error" />
+    <textarea id="wish-content" aria-label="Lời nhắn của bạn" value={content} onChange={(event) => { setContent(event.target.value); setError(""); }} minLength={10} maxLength={500} placeholder="Viết ra một điều ước, một lời cảm ơn, hay vài dòng dịu dàng dành cho người lạ…" required rows={6} aria-describedby="wish-help wish-count wish-error" />
     <div className="textarea-meta"><span id="wish-help">Chỉ chia sẻ những điều bạn sẵn lòng gửi đến mọi người.</span><span id="wish-count">{content.length}/500</span></div>
     <div id="wish-error" className="form-error" role="alert">{error}</div>
     <p className="anonymous-check"><span className="fake-checkbox is-on" aria-hidden="true"><EyeOff size={15} /></span><span>Mọi lá thư đều ẩn danh <small>Tên của bạn không bao giờ hiển thị trên cây hay bên cạnh lá thư.</small></span></p>
