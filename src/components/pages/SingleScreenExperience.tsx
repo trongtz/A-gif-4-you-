@@ -60,7 +60,7 @@ export function SingleScreenExperience() {
 
   return (
     <main className="one-screen" aria-label="The Wish Tree">
-      <ChristmasScene>
+      <ChristmasScene paused={panel !== null || message !== null}>
         <ChristmasTree messages={demoMessages} onSelect={setMessage} />
       </ChristmasScene>
       <SiteHeader

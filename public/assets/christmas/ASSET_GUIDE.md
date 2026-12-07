@@ -9,12 +9,12 @@ Hand-authored SVG illustrations in one style ("storybook nocturne"): flat vector
 | `forest-far.svg` | 1600 × 300 | `ChristmasScene` | Distant snowy pines, bluish for depth. |
 | `forest-mid.svg` | 1600 × 400 | `ChristmasScene` | Village snowfield with pine clumps at the sides and behind the tree. |
 | `ground-snow.svg` | 1600 × 360 | `ChristmasScene` | Foreground drifts and corner pines. |
-| `house-1..3.svg` | 220/240 × 210 | `ChristmasScene` | Ground at y = 200; windows glow (`.win`). Chimney top in `data-chimney`. |
-| `christmas-tree.svg` | 600 × 820 | `ChristmasTree` | Six tiers (`#tier-1..6`) that sway inside the file. Anchors live in `src/components/christmas/treeAnchors.ts`. |
+| `house-1..3.svg` | 220/240 × 210 | `ChristmasScene` | Ground at y = 200; warm lit windows (`.win`). Chimney top in `data-chimney`. |
+| `christmas-tree.svg` | 600 × 820 | `ChristmasTree` | Six tiers (`#tier-1..6`). Anchors live in `src/components/christmas/treeAnchors.ts`. |
 | `tree-star.svg` | 160 × 160 | `ChristmasTree` | Faceted star with glow. |
 | `ornament-{gold,rose,ice,berry}.svg` | 64 × 84 | `TreeOrnament` | Hook at (32, 4). |
 | `gift-1..5.svg` | 160 × 160 | `HangingGift`, `GiftOpeningAnimation`, scene | Cube, tall, flat, hatbox, starry cube. |
 | `bell.svg`, `stocking.svg` | 80 × 96, 84 × 112 | `HangingGift` | Hook at top centre. |
 | `reindeer-sleigh.svg` | 760 × 220 | `FlyingReindeer` | Faces right; legs gallop via `.legs-a/.legs-b`. Flip with `scaleX(-1)`. |
 
-Every animated SVG honours `prefers-reduced-motion` internally. If you change the tree's geometry, regenerate `treeAnchors.ts` too, so the ornaments and lights stay on their branches.
+The SVGs are static: an animation inside an `<img>` SVG makes the browser repaint the whole image every frame, so all motion lives in CSS transforms and opacity instead. If you change the tree's geometry, regenerate `treeAnchors.ts` too, so the ornaments and lights stay on their branches.

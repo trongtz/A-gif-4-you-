@@ -6,7 +6,6 @@
 <linearGradient id="h3-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2944"/><stop offset=".6" stop-color="#36345a"/><stop offset="1" stop-color="#46446c"/></linearGradient>
 <linearGradient id="h3-brick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2c33"/><stop offset="1" stop-color="#6e4048"/></linearGradient>
 </defs>
-<style>.win{animation:glow 5.5s ease-in-out infinite alternate}.win2{animation-duration:7.3s;animation-delay:-2s}@keyframes glow{from{opacity:1}to{opacity:.82}}@media (prefers-reduced-motion:reduce){.win{animation:none}}</style>
 <rect x="110" y="60" width="22" height="50" fill="url(#h3-brick)"/>
 <path d="M108 60q12 -9 26 0v6h-26z" fill="#eef3fb"/>
 <rect x="150" y="138" width="70" height="62" fill="url(#h3-wall)"/>

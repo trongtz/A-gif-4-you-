@@ -1,108 +1,77 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useAnimationFrame } from "./hooks/useAnimationFrame";
-import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
+import { useEffect, useRef, useState } from "react";
+import { useSceneActive } from "./hooks/useSceneActive";
 
-type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number; warm: boolean; flare: boolean };
-type Meteor = { x: number; y: number; vx: number; vy: number; life: number; age: number };
+/** Bright stars that twinkle (CSS opacity/scale only, composited). Positions in % of the sky layer. */
+const TWINKLERS = [
+  [8, 12, 0], [17, 34, 1.4], [26, 8, 2.9], [34, 26, 0.6], [43, 16, 3.6], [52, 38, 2.1], [61, 6, 1.1],
+  [68, 30, 4.2], [77, 18, 0.3], [86, 40, 2.6], [93, 10, 3.3], [12, 48, 1.8], [39, 52, 4.8], [72, 54, 0.9],
+] as const;
 
-const SHOOTING_MIN = 12;
-const SHOOTING_MAX = 28;
+type Meteor = { id: number; left: number; top: number; flip: boolean };
 
-/** Star field on one canvas: soft sine twinkles plus an occasional shooting star. */
+const METEOR_GAP: [number, number] = [12000, 28000];
+
+/**
+ * The star field is painted once onto a canvas (no per-frame work). A handful
+ * of brighter stars twinkle in CSS, and a shooting star crosses now and then.
+ */
 export function TwinklingStars() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ stars: [] as Star[], meteor: null as Meteor | null, nextMeteor: 6, clock: 0, w: 0, h: 0 });
-  const reduced = usePrefersReducedMotion();
-
-  const draw = (time: number) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const s = state.current;
-    ctx.clearRect(0, 0, s.w, s.h);
-    const t = time / 1000;
-    for (const star of s.stars) {
-      const alpha = Math.max(0, Math.min(1, star.base + star.amp * Math.sin(t * star.speed + star.phase)));
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = star.warm ? "#ffe9bf" : "#e9f1ff";
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      ctx.fill();
-      if (star.flare) {
-        const len = star.r * 5 * alpha;
-        ctx.globalAlpha = alpha * 0.55;
-        ctx.fillRect(star.x - len, star.y - 0.4, len * 2, 0.8);
-        ctx.fillRect(star.x - 0.4, star.y - len, 0.8, len * 2);
-      }
-    }
-    const m = s.meteor;
-    if (m) {
-      const fade = Math.sin(Math.PI * Math.min(1, m.age / m.life));
-      const tailX = m.x - m.vx * 0.16, tailY = m.y - m.vy * 0.16;
-      const gradient = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-      gradient.addColorStop(0, `rgba(255, 246, 220, ${0.95 * fade})`);
-      gradient.addColorStop(1, "rgba(255, 246, 220, 0)");
-      ctx.globalAlpha = 1;
-      ctx.strokeStyle = gradient;
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(tailX, tailY);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  };
+  const active = useSceneActive();
+  const [meteor, setMeteor] = useState<Meteor | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const count = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const resize = () => {
+    const paint = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const { width, height } = canvas.getBoundingClientRect();
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
-      canvas.getContext("2d")?.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.round(Math.min(150, (width * height) / 7000));
-      state.current.w = width;
-      state.current.h = height;
-      state.current.stars = Array.from({ length: count }, () => {
-        const big = Math.random() < 0.08;
-        // Denser toward the top of the sky.
-        const y = Math.pow(Math.random(), 1.5) * height;
-        return { x: Math.random() * width, y, r: big ? 1.3 + Math.random() * 0.6 : 0.4 + Math.random() * 0.8, base: 0.35 + Math.random() * 0.35, amp: 0.15 + Math.random() * 0.3, speed: 0.4 + Math.random() * 1.2, phase: Math.random() * Math.PI * 2, warm: Math.random() < 0.25, flare: big };
-      });
-      draw(0);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const total = Math.round(Math.min(170, (width * height) / 6000));
+      for (let i = 0; i < total; i++) {
+        const big = Math.random() < 0.06;
+        ctx.globalAlpha = 0.3 + Math.random() * 0.55;
+        ctx.fillStyle = Math.random() < 0.25 ? "#ffe9bf" : "#e9f1ff";
+        ctx.beginPath();
+        ctx.arc(Math.random() * width, Math.pow(Math.random(), 1.5) * height, big ? 1.3 + Math.random() * 0.5 : 0.4 + Math.random() * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
-    const observer = new ResizeObserver(resize);
+    const observer = new ResizeObserver(paint);
     observer.observe(canvas);
     return () => observer.disconnect();
   }, []);
 
-  useAnimationFrame((time, delta) => {
-    const s = state.current;
-    s.clock += delta;
-    if (!s.meteor && s.clock >= s.nextMeteor) {
-      const fromLeft = Math.random() < 0.5;
-      const speed = 520 + Math.random() * 260;
-      const angle = (18 + Math.random() * 16) * (Math.PI / 180);
-      s.meteor = { x: fromLeft ? s.w * (0.05 + Math.random() * 0.4) : s.w * (0.55 + Math.random() * 0.4), y: s.h * (0.04 + Math.random() * 0.3), vx: speed * Math.cos(angle) * (fromLeft ? 1 : -1), vy: speed * Math.sin(angle), life: 0.9 + Math.random() * 0.5, age: 0 };
-    }
-    if (s.meteor) {
-      const m = s.meteor;
-      m.age += delta;
-      m.x += m.vx * delta;
-      m.y += m.vy * delta;
-      if (m.age >= m.life) {
-        s.meteor = null;
-        s.clock = 0;
-        s.nextMeteor = SHOOTING_MIN + Math.random() * (SHOOTING_MAX - SHOOTING_MIN);
-      }
-    }
-    draw(time);
-  }, !reduced);
+  useEffect(() => {
+    if (!active) return;
+    const schedule = (delay: number) => {
+      timer.current = window.setTimeout(() => {
+        count.current += 1;
+        setMeteor({ id: count.current, left: 10 + Math.random() * 70, top: 4 + Math.random() * 26, flip: Math.random() < 0.5 });
+        schedule(METEOR_GAP[0] + Math.random() * (METEOR_GAP[1] - METEOR_GAP[0]));
+      }, delay);
+    };
+    schedule(5000);
+    return () => window.clearTimeout(timer.current);
+  }, [active]);
 
-  return <canvas ref={canvasRef} className="stars-canvas" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={canvasRef} className="stars-canvas" aria-hidden="true" />
+      {TWINKLERS.map(([x, y, delay], i) => (
+        <span key={i} className="star-twinkle" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-delay}s`, animationDuration: `${3.2 + (i % 4) * 0.7}s` }} aria-hidden="true" />
+      ))}
+      {active && meteor && (
+        <span key={meteor.id} className={`shooting-star${meteor.flip ? " is-flipped" : ""}`} style={{ left: `${meteor.left}%`, top: `${meteor.top}%` }} onAnimationEnd={() => setMeteor(null)} aria-hidden="true" />
+      )}
+    </>
+  );
 }

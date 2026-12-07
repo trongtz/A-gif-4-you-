@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- static SVG illustration */
 import { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
+import { useSceneActive } from "./hooks/useSceneActive";
 
 type Flight = { id: number; direction: "ltr" | "rtl"; duration: number; lift: number };
 
@@ -14,7 +14,7 @@ const GAP_MS: [number, number] = [25000, 45000];
  * only while flying; each crossing alternates direction and varies its arc.
  */
 export function FlyingReindeer() {
-  const reduced = usePrefersReducedMotion();
+  const active = useSceneActive();
   const [flight, setFlight] = useState<Flight | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const count = useRef(0);
@@ -29,14 +29,14 @@ export function FlyingReindeer() {
   };
 
   useEffect(() => {
-    if (reduced) return;
+    if (!active) return;
     schedule(FIRST_FLIGHT_MS);
     return () => window.clearTimeout(timer.current);
     // schedule only touches refs and a state setter
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+  }, [active]);
 
-  if (reduced || !flight) return null;
+  if (!active || !flight) return null;
   return (
     <div
       key={flight.id}

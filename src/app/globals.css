@@ -231,3 +231,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .snowfall-canvas { display: none; }
 }
 
+
+/* Phones and touch devices: a blur over the animated scene costs a full-screen
+   re-filter every frame. A deeper tint reads the same and is free. */
+@media (max-width: 760px), (pointer: coarse) {
+  .modal-backdrop { backdrop-filter: none; background: rgba(2,8,18,.88); }
+  .screen-panel-backdrop { backdrop-filter: none; background: rgba(4,13,28,.86); }
+}

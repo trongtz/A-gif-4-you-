@@ -3,25 +3,26 @@
 /* eslint-disable @next/next/no-img-element -- static SVG illustrations; no raster optimisation applies */
 import { useEffect, useRef, type ReactNode } from "react";
 import { FlyingReindeer } from "./FlyingReindeer";
+import { ScenePausedContext } from "./hooks/useSceneActive";
 import { SnowfallCanvas } from "./SnowfallCanvas";
 import { TwinklingStars } from "./TwinklingStars";
 import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
 import { HOUSES } from "./sceneLayout";
 
-type Props = { children: ReactNode };
+type Props = { children: ReactNode; paused?: boolean };
 
 /**
  * The night world: sky → stars → moon → hills → far forest → village → ground,
  * with the hero (children: the tree) between village and snowfall. Layers shift
  * with the pointer by depth via CSS variables; no React state changes per frame.
  */
-export function ChristmasScene({ children }: Props) {
+export function ChristmasScene({ children, paused = false }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || reduced || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!root || reduced || paused || !window.matchMedia("(pointer: fine)").matches) return;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -42,10 +43,11 @@ export function ChristmasScene({ children }: Props) {
       root.style.setProperty("--px", "0");
       root.style.setProperty("--py", "0");
     };
-  }, [reduced]);
+  }, [reduced, paused]);
 
   return (
-    <div ref={rootRef} className="christmas-scene">
+    <ScenePausedContext.Provider value={paused}>
+    <div ref={rootRef} className={`christmas-scene${paused ? " is-paused" : ""}`}>
       <div className="scene-sky" aria-hidden="true" />
       <div className="scene-layer layer-stars" style={{ "--depth": 0.12 } as React.CSSProperties} aria-hidden="true"><TwinklingStars /></div>
       <div className="scene-layer layer-moon" style={{ "--depth": 0.18 } as React.CSSProperties} aria-hidden="true">
@@ -75,5 +77,6 @@ export function ChristmasScene({ children }: Props) {
       <SnowfallCanvas />
       <div className="scene-vignette" aria-hidden="true" />
     </div>
+    </ScenePausedContext.Provider>
   );
 }

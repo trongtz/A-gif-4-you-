@@ -7,13 +7,6 @@
 <radialGradient id="tr-mound" cx="50%" cy="20%" r="80%"><stop offset="0" stop-color="#f3f7fe"/><stop offset=".7" stop-color="#cdd9ef"/><stop offset="1" stop-color="#9fb2d8"/></radialGradient>
 <radialGradient id="tr-b-gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1bf"/><stop offset=".5" stop-color="#e7b34c"/><stop offset="1" stop-color="#8a5a1c"/></radialGradient><radialGradient id="tr-b-berry" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffc2c2"/><stop offset=".5" stop-color="#b8323f"/><stop offset="1" stop-color="#5a1322"/></radialGradient><radialGradient id="tr-b-ice" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fc9dd"/><stop offset="1" stop-color="#2d6a80"/></radialGradient><radialGradient id="tr-b-rose" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe1d8"/><stop offset=".5" stop-color="#d98a86"/><stop offset="1" stop-color="#7a3a45"/></radialGradient>
 </defs>
-<style>
-.tier{transform-box:fill-box;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
-.t1{animation-duration:5.1s;animation-delay:-1.3s}.t2{animation-duration:5.9s;animation-delay:-2.1s}.t3{animation-duration:6.6s;animation-delay:-.4s}
-.t4{animation-duration:7.4s;animation-delay:-3s}.t5{animation-duration:8.1s;animation-delay:-1.7s}.t6{animation-duration:8.8s;animation-delay:-4.2s}
-@keyframes sway{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
-@media (prefers-reduced-motion:reduce){.tier{animation:none}}
-</style>
 <rect x="282" y="660" width="36" height="104" rx="4" fill="url(#tr-trunk)"/>
 <path d="M150 790C170 752 236 738 300 738S430 752 450 790C420 806 360 812 300 812S180 806 150 790Z" fill="url(#tr-mound)"/>
 <g id="tier-6" class="tier t6">
