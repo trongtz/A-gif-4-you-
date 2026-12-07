@@ -115,7 +115,7 @@ Source spec: docs/specs/261208-real-letters-launch.md
   - pgTAP covers each branch.
   - `tests/gift-concurrency.test.ts` creates 150 identities and one eligible letter, then fires 150 parallel opens. Exactly 100 come back delivered and 50 empty, and `recipient_count = 100`.
 - covers: AC-7, AC-8, AC-9, AC-10, AC-11, AC-14 (gift side)
-- files: `supabase/migrations/*_open_gift.sql`, `supabase/tests/05_open_gift.sql`, `tests/gift-concurrency.test.ts`, `tests/contracts-gift.test.ts`
+- files: `supabase/migrations/*_open_gift.sql`, `supabase/tests/05_open_gift.sql`, `tests/gift-concurrency.test.ts`, `tests/contracts-gift.test.ts`, `tests/helpers.ts`, `package.json`
 - depends: T1
 
 ### T7. Gift panel on real data
@@ -304,7 +304,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 | T3 Write a letter | P1 | ✅ |
 | T4 Owner sign-in `risk: auth` | P1 | ⬜ |
 | T5 Moderation queue | P1 | ⬜ |
-| T6 Gift RPC | P1 | ⬜ |
+| T6 Gift RPC | P1 | ✅ |
 | T7 Gift panel on real data | P1 | ⬜ |
 | T8 Decorative ornaments, real counter | P1 | ⬜ |
 | T9 Event window | P1 | ⬜ |
