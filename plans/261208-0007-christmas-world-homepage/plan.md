@@ -172,7 +172,7 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T7 | Reindeer + sleigh | ✅ |
 | T8 | ChristmasScene + parallax | ✅ |
 | T9 | TwinklingStars | ✅ |
-| T10 | SnowfallCanvas | ⬜ |
+| T10 | SnowfallCanvas | ✅ |
 | T11 | Tree, lights, ornaments, hanging gifts | ⬜ |
 | T12 | FlyingReindeer + smoke | ⬜ |
 | T13 | Header + hero + cleanup | ⬜ |
