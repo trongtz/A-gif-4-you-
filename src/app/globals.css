@@ -91,21 +91,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .wish-form textarea::placeholder { color: #708091; }
 .textarea-meta { display: flex; justify-content: space-between; gap: 12px; color: #8293a2; font-size: 9px; padding: 8px 1px 0; }
 .form-error { min-height: 13px; padding-top: 6px; color: #eca9a1; font-size: 10px; }
-.category-fieldset, .ornament-fieldset { border: 0; margin: 5px 0 0; padding: 0; }
-.category-fieldset .field-label, .ornament-fieldset .field-label { margin-top: 18px; }
-.form-category-options { display: flex; flex-wrap: wrap; gap: 7px; }
-.form-choice { border: 1px solid rgba(224,226,217,.15); border-radius: 99px; color: #9eacb8; padding: 8px 12px; font-size: 9px; cursor: pointer; transition: all .2s; }
-.form-choice input, .ornament-choice input { position: absolute; opacity: 0; pointer-events: none; }
-.form-choice.choice-selected { color: #e5ca81; border-color: rgba(228,195,121,.48); background: rgba(222,187,109,.075); }
-.ornament-options { display: flex; gap: 15px; flex-wrap: wrap; }
-.ornament-choice { position: relative; display: flex; align-items: center; flex-direction: column; gap: 6px; cursor: pointer; padding: 5px; border: 1px solid transparent; border-radius: 4px; }
-.ornament-choice > span { display: block; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset -4px -4px 6px rgba(0,0,0,.3), inset 3px 3px 4px rgba(255,255,255,.5), 0 0 9px currentColor; }
-.ornament-choice small { color: #94a2ad; font-size: 8px; }
-.ornament-choice-selected { border-color: rgba(224,193,117,.42); background: rgba(222,187,109,.06); }
-.ornament-choice.ornament-gold > span { background: radial-gradient(circle at 32% 27%, #fff0bd, #f0c466 40%, #a97435); color: #f3cf7a; }
-.ornament-choice.ornament-rose > span { background: radial-gradient(circle at 32% 27%, #f6d9cd, #c98279 45%, #753d48); color: #d99385; }
-.ornament-choice.ornament-ice > span { background: radial-gradient(circle at 32% 27%, #fff, #a8d0dd 45%, #3f7888); color: #9fd7e3; }
-.ornament-choice.ornament-berry > span { background: radial-gradient(circle at 32% 27%, #f4c8bd, #a94454 45%, #56243c); color: #df8791; }
 .anonymous-check { display: flex; align-items: center; gap: 10px; margin-top: 23px; padding-top: 17px; border-top: 1px solid rgba(225,227,219,.1); color: #ded8c9; font-size: 10px; cursor: pointer; }
 .anonymous-check input { position: absolute; opacity: 0; }
 .fake-checkbox { width: 17px; height: 17px; border: 1px solid rgba(228,195,121,.58); border-radius: 2px; color: #17253a; display: grid; place-items: center; }
@@ -196,8 +181,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .screen-panel .wish-form, .screen-panel .submitted-card { width: 100%; max-width: none; margin: 0; padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .screen-panel .form-heading { padding-bottom: 11px; margin-bottom: 9px; gap: 10px; }.screen-panel .form-orb { width: 28px; height: 28px; }.screen-panel .form-step { font-size: 7px; margin-bottom: 2px; }.screen-panel .form-heading h2 { font-size: 18px; }
 .screen-panel .field-label { margin: 10px 0 6px; font-size: 9px; }.screen-panel .wish-form textarea { min-height: 76px; max-height: 100px; padding: 9px 10px; font-size: 13px; line-height: 1.45; }.screen-panel .textarea-meta { font-size: 7px; padding-top: 4px; }.screen-panel .form-error { min-height: 0; padding-top: 2px; font-size: 8px; }
-.screen-panel .category-fieldset .field-label, .screen-panel .ornament-fieldset .field-label { margin-top: 8px; }.screen-panel .form-category-options { gap: 4px; }.screen-panel .form-choice { padding: 6px 8px; font-size: 8px; }
-.screen-panel .ornament-options { gap: 8px; }.screen-panel .ornament-choice { padding: 3px; gap: 4px; }.screen-panel .ornament-choice > span { width: 18px; height: 18px; }.screen-panel .ornament-choice small { font-size: 7px; }
 .screen-panel .anonymous-check { margin-top: 10px; padding-top: 8px; font-size: 8px; }.screen-panel .anonymous-check small { margin-top: 2px; font-size: 7px; }.screen-panel .fake-checkbox { width: 14px; height: 14px; }
 .screen-panel .form-submit { min-height: 39px; margin-top: 10px; font-size: 9px; }.screen-panel .moderation-note { margin-top: 7px; font-size: 7px; }.screen-panel .form-demo-notice { margin-top: 4px; padding-top: 6px; }
 .screen-panel .submitted-card { padding: 14px 0; }.screen-panel .submitted-icon { width: 38px; height: 38px; margin-bottom: 10px; }.screen-panel .submitted-card h2 { font-size: 25px; }.screen-panel .submitted-card p { font-size: 10px; margin-bottom: 15px; }
@@ -209,7 +192,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .community-controls { align-items: flex-start; flex-direction: column; gap: 10px; }.category-filters { gap: 3px; }.category-filters button { padding: 7px 9px; font-size: 9px; }.sort-select { align-self: flex-end; }
   .wish-grid { grid-template-columns: 1fr; gap: 11px; }.wish-card { min-height: 190px; padding: 17px 17px 13px; }.wish-card-quote { font-size: 16px; margin: 15px 0 10px; }
   .memory-tabs { justify-content: flex-start; overflow-x: auto; }.memory-tabs button { white-space: nowrap; padding: 9px 11px; font-size: 9px; }.memory-privacy { font-size: 9px; }
-  .wish-form, .submitted-card { padding: 23px 18px; }.form-heading h2 { font-size: 20px; }.wish-form textarea { min-height: 125px; font-size: 15px; }.textarea-meta { font-size: 8px; }.form-choice { padding: 8px 10px; font-size: 8px; }
+  .wish-form, .submitted-card { padding: 23px 18px; }.form-heading h2 { font-size: 20px; }.wish-form textarea { min-height: 125px; font-size: 15px; }.textarea-meta { font-size: 8px; }
   .gift-page { min-height: 820px; }.gift-experience { min-height: 390px; }.gift-opener { width: 165px; }.gift-instruction h2 { font-size: 24px; }.gift-bottom-note { width: 100%; justify-content: center; bottom: 13px; font-size: 8px; }
   .wish-modal { padding: 38px 22px 24px; }.wish-modal h2 { font-size: 25px; }.modal-message { font-size: 15px; }.modal-social-row { gap: 15px; }.social-action { font-size: 8px; }
 }
@@ -220,8 +203,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .screen-panel .community-controls { display: block; padding-bottom: 6px; margin-bottom: 7px; }.screen-panel .category-filters { display: flex; flex-wrap: wrap; overflow: visible; }.screen-panel .category-filters button { padding: 4px 6px; font-size: 7px; white-space: nowrap; }.screen-panel .sort-select { justify-content: flex-end; margin-top: 4px; }
   .screen-panel .wish-card { padding: 8px 10px 7px; }.screen-panel .wish-card-quote { font-size: 12px; line-height: 1.34; margin: 5px 0 3px; }.screen-panel .wish-card-author { display: none; }.screen-panel .wish-card-footer { padding-top: 5px; }.screen-panel .community-pagination { padding-top: 6px; }
   .screen-panel .memory-tabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }.screen-panel .memory-tabs button { justify-content: center; padding: 7px 3px; gap: 4px; font-size: 7px; }.screen-panel .memory-tabs button svg { width: 13px; }
-  .screen-panel .memory-privacy { margin: 7px 0 9px; }.screen-panel .wish-form { padding-top: 0; }.screen-panel .form-heading { display: none; }.screen-panel .wish-form textarea { min-height: 68px; max-height: 78px; }.screen-panel .form-category-options { gap: 3px; }.screen-panel .form-choice { padding: 5px 7px; font-size: 7px; }
-  .screen-panel .ornament-options { gap: 6px; }.screen-panel .anonymous-check { margin-top: 7px; }.screen-panel .form-submit { min-height: 36px; margin-top: 7px; }.screen-panel .moderation-note { display: none; }.screen-panel .form-demo-notice { margin-top: 5px; font-size: 7px; }
+  .screen-panel .memory-privacy { margin: 7px 0 9px; }.screen-panel .wish-form { padding-top: 0; }.screen-panel .form-heading { display: none; }.screen-panel .wish-form textarea { min-height: 68px; max-height: 78px; }
+  .screen-panel .anonymous-check { margin-top: 7px; }.screen-panel .form-submit { min-height: 36px; margin-top: 7px; }.screen-panel .moderation-note { display: none; }.screen-panel .form-demo-notice { margin-top: 5px; font-size: 7px; }
   .screen-panel .gift-experience { min-height: 390px; }.screen-panel .gift-opener { width: 160px; }.screen-panel .gift-instruction h2 { font-size: 23px; }.screen-panel .demo-notice { font-size: 7px; }
   .help-copy p { font-size: 14px; }.help-actions { flex-direction: column; }.help-actions button { justify-content: center; }
 }

@@ -2,15 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { Check, EyeOff, Send } from "lucide-react";
-import { categories } from "@/data/demo/messages";
 
 export function WriteWishForm() {
   const [content, setContent] = useState("");
-  const [category, setCategory] = useState("wish");
-  const [ornament, setOrnament] = useState("gold");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-  const options = categories.filter((item) => item.value !== "all");
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,8 +24,6 @@ export function WriteWishForm() {
     <textarea id="wish-content" value={content} onChange={(event) => { setContent(event.target.value); setError(""); }} minLength={10} maxLength={500} placeholder="Viết ra một điều ước, một lời cảm ơn, hay vài dòng dịu dàng dành cho người lạ…" required rows={6} aria-describedby="wish-help wish-count wish-error" />
     <div className="textarea-meta"><span id="wish-help">Chỉ chia sẻ những điều bạn sẵn lòng gửi đến mọi người.</span><span id="wish-count">{content.length}/500</span></div>
     <div id="wish-error" className="form-error" role="alert">{error}</div>
-    <fieldset className="category-fieldset"><legend className="field-label">Chủ đề</legend><div className="form-category-options">{options.map((item) => <label key={item.value} className={`form-choice ${category === item.value ? "choice-selected" : ""}`}><input type="radio" name="category" value={item.value} checked={category === item.value} onChange={() => setCategory(item.value)} />{item.label}</label>)}</div></fieldset>
-    <fieldset className="ornament-fieldset"><legend className="field-label">Chọn màu quả châu</legend><div className="ornament-options">{[{ value: "gold", label: "Vàng" }, { value: "rose", label: "Hồng" }, { value: "ice", label: "Băng tuyết" }, { value: "berry", label: "Đỏ mọng" }].map((item) => <label key={item.value} className={`ornament-choice ornament-${item.value} ${ornament === item.value ? "ornament-choice-selected" : ""}`}><input type="radio" name="ornament" value={item.value} checked={ornament === item.value} onChange={() => setOrnament(item.value)} /><span /><small>{item.label}</small></label>)}</div></fieldset>
     <p className="anonymous-check"><span className="fake-checkbox is-on" aria-hidden="true"><EyeOff size={11} /></span><span>Mọi lá thư đều ẩn danh <small>Tên của bạn không bao giờ hiển thị trên cây hay bên cạnh lá thư.</small></span></p>
     <button className="button button-gold form-submit" type="submit"><span>Gửi lời ước</span><Send size={16} /></button>
     <p className="moderation-note"><span>✦</span> Lời nhắn sẽ được kiểm duyệt trước khi treo lên cây.</p>
