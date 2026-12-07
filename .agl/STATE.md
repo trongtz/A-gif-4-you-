@@ -1,7 +1,7 @@
 # STATE
 
 ## Now
-Building plans/261208-0212-real-letters-launch/plan.md (/agl-build auto, approved "2 go" 2026-12-08). Done: T0–T4, T6–T8 (T4 signed off 2026-12-08). Next: T5 → T9 → T10 → P2; hard stop at T18. Local owner: owner@wish-tree.local / local-owner-password (seed, needs db:reset).
+Building plans/261208-0212-real-letters-launch/plan.md (/agl-build auto, approved "2 go" 2026-12-08). Done: T0–T8 (T4 signed off 2026-12-08). Next: T9 → T10 → P2; hard stop at T18. Local owner: owner@wish-tree.local / local-owner-password (seed, needs db:reset).
 Prereq: Docker Desktop running (local Supabase stack). Hard stops: T4 (auth), T18 (secrets/deploy/irreversible).
 
 ## Backlog

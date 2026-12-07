@@ -262,8 +262,9 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 | `submit_letter` / `submitLetter` | `{ body: string }` | `{ ok:true, status:'pending' }` | `too_short`, `too_long`, `daily_limit`, `closed` |
 | `open_gift` / `openGift` | `{ request_key: uuid }` | `{ status:'delivered', letter:{ id: uuid, body: string, approved_at: string(ISO) } }` or `{ status:'empty' }` | `{ status:'rate_limited' }`, `{ status:'closed' }` |
 | `public_stats` | — | `{ approved_letters: int }` | — |
-| `list_pending_letters` (owner) | — | `[{ id, body, created_at }]` | `forbidden` |
-| `decide_letter` (owner) | `{ id: uuid, decision:'approve'\|'reject' }` | `{ ok:true, status }` | `forbidden`, `not_found`, `invalid_transition` |
+| `list_pending_letters` (owner) | — | `{ ok:true, letters:[{ id, body, created_at }] }` (oldest first, ≤ 200) | `forbidden` |
+| `list_approved_letters` (owner, added in T5 for hiding) | — | `{ ok:true, letters:[{ id, body, approved_at, recipient_count }] }` (newest first, ≤ 200) | `forbidden` |
+| `decide_letter` (owner) | `{ id: uuid, decision:'approve'\|'reject' }` | `{ ok:true, status }` | `forbidden`, `not_found`, `invalid_transition`, `invalid_decision` |
 | `hide_letter` (owner) | `{ id: uuid }` | `{ ok:true }` | `forbidden`, `not_found`, `invalid_transition` |
 | `set_event_window` (owner) | `{ opens_at, closes_at }` (ISO, with offset) | `{ ok:true }` | `forbidden`, `invalid_range` |
 | `toggle_heart` | `{ letter_id }` | `{ hearted: bool, hearts: int }` | `not_readable` |
@@ -305,7 +306,7 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T2 Server plumbing, proxy, ensureVisitor | Foundational | ✅ |
 | T3 Write a letter | P1 | ✅ |
 | T4 Owner sign-in `risk: auth` | P1 | ✅ |
-| T5 Moderation queue | P1 | ⬜ |
+| T5 Moderation queue | P1 | ✅ |
 | T6 Gift RPC | P1 | ✅ |
 | T7 Gift panel on real data | P1 | ✅ |
 | T8 Decorative ornaments, real counter | P1 | ✅ |

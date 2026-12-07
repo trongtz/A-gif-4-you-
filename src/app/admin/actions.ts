@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -32,4 +33,31 @@ export async function signOutOwner() {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
   redirect("/admin");
+}
+
+export type ModerationCode = "forbidden" | "not_found" | "invalid_transition" | "invalid_decision" | "server";
+export type ModerationResult = { ok: true } | { ok: false; code: ModerationCode };
+
+/** Runs one owner RPC; the database checks the owner and the transition. */
+async function moderate(fn: "decide_letter" | "hide_letter", args: Record<string, string>): Promise<ModerationResult> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc(fn, args);
+    if (error || !data) return { ok: false, code: "server" };
+    const result = data as { ok: boolean; code?: ModerationCode };
+    if (!result.ok) return { ok: false, code: result.code ?? "server" };
+  } catch {
+    return { ok: false, code: "server" };
+  }
+  revalidatePath("/"); // the public counter
+  refresh();
+  return { ok: true };
+}
+
+export async function decideLetter(id: string, decision: "approve" | "reject") {
+  return moderate("decide_letter", { p_id: id, p_decision: decision });
+}
+
+export async function hideLetter(id: string) {
+  return moderate("hide_letter", { p_id: id });
 }

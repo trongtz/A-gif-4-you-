@@ -9,3 +9,14 @@
 .admin-page .page-eyebrow { font-size: 11px; }
 .admin-page .button { font-size: 14px; }
 .admin-page .form-error { min-height: 20px; font-size: 13px; }
+.admin-page .admin-card + .admin-card { margin-top: 20px; }
+.admin-card h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.admin-count { min-width: 28px; padding: 2px 9px; border-radius: 99px; background: rgba(245,199,106,.16); color: var(--gold); font-family: var(--sans); font-size: 13px; text-align: center; }
+.admin-empty { margin: 0; color: var(--muted); }
+.admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.admin-item { padding: 16px; border-radius: 6px; background: rgba(6,17,36,.55); border: 1px solid rgba(233,210,155,.1); }
+.admin-body { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; color: var(--cream); }
+.admin-item-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+.admin-item-actions { display: flex; gap: 8px; }
+.admin-item-actions .button { min-height: 40px; padding: 0 18px; }
+.admin-item-actions .button:disabled { opacity: .55; cursor: wait; transform: none; }
