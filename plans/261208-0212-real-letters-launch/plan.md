@@ -31,10 +31,10 @@ Source spec: docs/specs/261208-real-letters-launch.md
 - acceptance:
   - `npm run db:start` brings up the local stack and `npm run db:reset` applies migrations from scratch.
   - `npm test` runs `node --test tests/` and exits 0 with one smoke test that reaches the local API.
-  - `supabase/config.toml` enables anonymous sign-ins and raises the local anonymous sign-in limit, so the 150-identity concurrency test can run.
+  - `supabase/config.jsonc` (CLI v3 writes JSONC, not TOML) enables anonymous sign-ins and raises the local anonymous sign-in limit, so the 150-identity concurrency test can run.
   - `.env.example` lists `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` (tests only). `.env.local` stays gitignored.
 - covers: (enabler)
-- files: `package.json`, `package-lock.json`, `supabase/config.toml`, `.env.example`, `tests/smoke.test.ts`
+- files: `package.json`, `package-lock.json`, `supabase/config.jsonc`, `supabase/.gitignore`, `.env.example`, `tests/smoke.test.ts`
 - depends: —
 
 ## Phase 1: Foundational (blocks all slices)
@@ -294,9 +294,11 @@ Invariant on every row: no `author_id`, `user_id`, `recipient_id`, `reporter_id`
 
 ## Status
 
+Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 and T18 still need their own sign-off.
+
 | Task | Phase | Status |
 |---|---|---|
-| T0 Local stack, deps, test runner | Setup | ⬜ |
+| T0 Local stack, deps, test runner | Setup | ✅ |
 | T1 P1 schema | Foundational | ⬜ |
 | T2 Server plumbing, proxy, ensureVisitor | Foundational | ⬜ |
 | T3 Write a letter | P1 | ⬜ |
