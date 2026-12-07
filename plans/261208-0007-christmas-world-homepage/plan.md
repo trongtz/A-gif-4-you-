@@ -179,4 +179,4 @@ No `.agl/CONSTITUTION.md`. Not applicable.
 | T14 | GiftOpeningAnimation | ✅ |
 | T15 | Sound toggle | ✅ |
 | T16 | Reduced-motion/responsive pass | ✅ |
-| T17 | Build gate + live UAT | ⬜ |
+| T17 | Build gate + live UAT | ✅ |
