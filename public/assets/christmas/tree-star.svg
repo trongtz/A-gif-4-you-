@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+<defs>
+<radialGradient id="st-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4" stop-opacity=".9"/><stop offset=".35" stop-color="#ffcf6a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+<linearGradient id="st-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#f4c454"/></linearGradient>
+<linearGradient id="st-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a93a"/><stop offset="1" stop-color="#b9761d"/></linearGradient>
+</defs>
+<circle cx="80" cy="80" r="80" fill="url(#st-glow)"/>
+<path d="M80 80L80 14L95.9 58.2Z" fill="url(#st-light)"/><path d="M80 80L95.9 58.2L142.8 59.6Z" fill="url(#st-dark)"/><path d="M80 80L142.8 59.6L105.7 88.3Z" fill="url(#st-light)"/><path d="M80 80L105.7 88.3L118.8 133.4Z" fill="url(#st-dark)"/><path d="M80 80L118.8 133.4L80 107Z" fill="url(#st-light)"/><path d="M80 80L80 107L41.2 133.4Z" fill="url(#st-dark)"/><path d="M80 80L41.2 133.4L54.3 88.3Z" fill="url(#st-light)"/><path d="M80 80L54.3 88.3L17.2 59.6Z" fill="url(#st-dark)"/><path d="M80 80L17.2 59.6L64.1 58.2Z" fill="url(#st-light)"/><path d="M80 80L64.1 58.2L80 14Z" fill="url(#st-dark)"/>
+<circle cx="80" cy="80" r="6" fill="#fffbea"/>
+</svg>
