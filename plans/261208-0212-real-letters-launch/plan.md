@@ -63,7 +63,7 @@ Source spec: docs/specs/261208-real-letters-launch.md
   - `import "server-only"` guards the server modules.
   - The build output contains no `sb_secret_` string (N5 check script `scripts/check-bundle.mjs`).
 - covers: AC-1, N5
-- files: `src/lib/supabase/server.ts`, `src/proxy.ts`, `src/lib/visitor.ts`, `scripts/check-bundle.mjs`, `tests/visitor.test.ts`, `package.json`
+- files: `src/lib/supabase/server.ts`, `src/proxy.ts`, `src/lib/visitor.ts`, `src/lib/visitorCore.ts`, `scripts/check-bundle.mjs`, `tests/visitor.test.ts`, `package.json`, `tsconfig.json`
 - depends: T0
 
 ## Phase 2: P1, write, moderate, receive
@@ -300,7 +300,7 @@ Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 an
 |---|---|---|
 | T0 Local stack, deps, test runner | Setup | ✅ |
 | T1 P1 schema | Foundational | ✅ |
-| T2 Server plumbing, proxy, ensureVisitor | Foundational | ⬜ |
+| T2 Server plumbing, proxy, ensureVisitor | Foundational | ✅ |
 | T3 Write a letter | P1 | ⬜ |
 | T4 Owner sign-in `risk: auth` | P1 | ⬜ |
 | T5 Moderation queue | P1 | ⬜ |
