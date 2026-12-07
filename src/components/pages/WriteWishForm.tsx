@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Check, Send } from "lucide-react";
+import { Check, EyeOff, Send } from "lucide-react";
 import { categories } from "@/data/demo/messages";
 
 export function WriteWishForm() {
@@ -30,7 +30,7 @@ export function WriteWishForm() {
     <div id="wish-error" className="form-error" role="alert">{error}</div>
     <fieldset className="category-fieldset"><legend className="field-label">Chủ đề</legend><div className="form-category-options">{options.map((item) => <label key={item.value} className={`form-choice ${category === item.value ? "choice-selected" : ""}`}><input type="radio" name="category" value={item.value} checked={category === item.value} onChange={() => setCategory(item.value)} />{item.label}</label>)}</div></fieldset>
     <fieldset className="ornament-fieldset"><legend className="field-label">Chọn màu quả châu</legend><div className="ornament-options">{[{ value: "gold", label: "Champagne" }, { value: "rose", label: "Rose" }, { value: "ice", label: "Băng tuyết" }, { value: "berry", label: "Berry" }].map((item) => <label key={item.value} className={`ornament-choice ornament-${item.value} ${ornament === item.value ? "ornament-choice-selected" : ""}`}><input type="radio" name="ornament" value={item.value} checked={ornament === item.value} onChange={() => setOrnament(item.value)} /><span /><small>{item.label}</small></label>)}</div></fieldset>
-    <label className="anonymous-check"><input type="checkbox" defaultChecked /><span className="fake-checkbox"><Check size={12} /></span><span>Gửi ẩn danh <small>Tên của bạn sẽ không hiển thị trên cây.</small></span></label>
+    <p className="anonymous-check"><span className="fake-checkbox is-on" aria-hidden="true"><EyeOff size={11} /></span><span>Mọi lá thư đều ẩn danh <small>Tên của bạn không bao giờ hiển thị trên cây hay bên cạnh lá thư.</small></span></p>
     <button className="button button-gold form-submit" type="submit"><span>Gửi lời ước</span><Send size={16} /></button>
     <p className="moderation-note"><span>✦</span> Lời nhắn sẽ được kiểm duyệt trước khi treo lên cây.</p>
     <p className="demo-notice form-demo-notice">Bản xem trước giao diện — biểu mẫu chưa gửi dữ liệu lên máy chủ.</p>

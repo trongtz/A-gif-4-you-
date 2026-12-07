@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bookmark, Heart, MessageCircle } from "lucide-react";
-import type { WishMessage } from "@/data/demo/messages";
+import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
 
 export function WishCard({ message, onOpen }: { message: WishMessage; onOpen: () => void }) {
   const [liked, setLiked] = useState(false);
@@ -12,7 +12,7 @@ export function WishCard({ message, onOpen }: { message: WishMessage; onOpen: ()
       <button className="wish-card-open" onClick={onOpen} aria-label={`Đọc thông điệp: ${message.label}`}>
         <div className="wish-card-meta"><span className={`category-pill pill-${message.ornament}`}>{message.label}</span><span>{message.time}</span></div>
         <p className="wish-card-quote">“{message.content}”</p>
-        <span className="wish-card-author">{message.author}</span>
+        <span className="wish-card-author">{ANONYMOUS_SIGNATURE}</span>
       </button>
       <div className="wish-card-footer">
         <button className={`card-action ${liked ? "is-liked" : ""}`} onClick={() => setLiked((value) => !value)} aria-pressed={liked}><Heart size={16} fill={liked ? "currentColor" : "none"} />{message.likes + Number(liked)}</button>

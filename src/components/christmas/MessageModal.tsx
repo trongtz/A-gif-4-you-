@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bookmark, Heart, MessageCircle, X } from "lucide-react";
-import type { WishMessage } from "@/data/demo/messages";
+import { ANONYMOUS_SIGNATURE, type WishMessage } from "@/data/demo/messages";
 
 type Props = { message: WishMessage; onClose: () => void; reveal?: boolean };
 
@@ -25,7 +25,7 @@ export function MessageModal({ message, onClose, reveal = false }: Props) {
         {reveal && <div className="modal-kicker"><span className="kicker-star">✦</span> MỘT MÓN QUÀ DÀNH CHO BẠN</div>}
         {!reveal && <div className="modal-kicker">MỘT LỜI NHẮN NHỎ</div>}
         <div className={`modal-ornament ornament-${message.ornament}`} aria-hidden="true"><span /></div>
-        <div className="modal-author">{message.author}<span className="author-separator">·</span>{message.time}</div>
+        <div className="modal-author">{ANONYMOUS_SIGNATURE}<span className="author-separator">·</span>{message.time}</div>
         <h2 id="wish-modal-title">{message.label}</h2>
         <p className="modal-message">“{message.content}”</p>
         <div className="modal-rule"><span /></div>

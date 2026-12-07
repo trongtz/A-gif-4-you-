@@ -109,7 +109,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .anonymous-check { display: flex; align-items: center; gap: 10px; margin-top: 23px; padding-top: 17px; border-top: 1px solid rgba(225,227,219,.1); color: #ded8c9; font-size: 10px; cursor: pointer; }
 .anonymous-check input { position: absolute; opacity: 0; }
 .fake-checkbox { width: 17px; height: 17px; border: 1px solid rgba(228,195,121,.58); border-radius: 2px; color: #17253a; display: grid; place-items: center; }
-.anonymous-check input:checked + .fake-checkbox { background: #e1bf71; }
+.anonymous-check input:checked + .fake-checkbox, .fake-checkbox.is-on { background: #e1bf71; }
 .anonymous-check input:not(:checked) + .fake-checkbox svg { display: none; }
 .anonymous-check input:focus-visible + .fake-checkbox { outline: 2px solid var(--gold); outline-offset: 3px; }
 .anonymous-check small { display: block; color: #8998a5; font-size: 9px; margin-top: 4px; }
