@@ -1,0 +1,8 @@
+# Never upload local secrets or tool state with `vercel deploy`.
+.env*
+!.env.example
+.serena
+supabase/.temp
+supabase/.branches
+node_modules
+.next
