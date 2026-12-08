@@ -1,0 +1,65 @@
+# CI: every push and pull request is checked against a throwaway local
+# Supabase started inside the runner. No secrets are used or needed.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Migrations + seed (local-only owner, wide-open event window) are applied on start.
+      - name: Start local Supabase
+        run: npx supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,realtime,mailpit,supavisor
+
+      # Only the local stack's public URL and publishable key; never a secret key.
+      - name: Write .env.local for the local stack
+        run: |
+          npx supabase status -o json > /tmp/sb.json
+          node -e '
+            const s = require("/tmp/sb.json");
+            require("fs").writeFileSync(".env.local",
+              `NEXT_PUBLIC_SUPABASE_URL=${s.API_URL}\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${s.PUBLISHABLE_KEY}\n`);
+          '
+
+      - name: Database tests (pgTAP)
+        run: npx supabase test db
+
+      - name: App tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: No secret material in the browser bundle
+        run: npm run check:bundle
+
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup
