@@ -302,6 +302,7 @@ Invariant on every row: no `author_id`, `user_id`, `recipient_id`, `reporter_id`
 
 Approved by owner for `/agl-build auto` on 2026-12-08 ("2 go"). Risk tasks T4 and T18 still need their own sign-off.
 T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and continue T4 → T5 → T9 → T10 → P2, stop at T18).
+T18 signed off by owner on 2026-12-08 ("bạn làm đi", then "đồng ý, làm 6 bước đi" for production). Staging UAT on the Vercel preview: 20/20. Production smoke check: 10/10. Live at https://wish-tree-nu.vercel.app.
 
 | Task | Phase | Status |
 |---|---|---|
@@ -323,4 +324,4 @@ T4 (auth) signed off by owner on 2026-12-08 (menu choice "1": approve T4 and con
 | T15 Memories | P2 | ✅ |
 | T16 Reports, admin counts | P2 | ✅ |
 | T17 Clean-up, NFR checks | Polish | ✅ |
-| T18 Cloud setup, deploy `risk: secrets/deploy/irreversible` | Launch | ⬜ |
+| T18 Cloud setup, deploy `risk: secrets/deploy/irreversible` | Launch | ✅ |

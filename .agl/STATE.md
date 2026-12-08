@@ -1,8 +1,8 @@
 # STATE
 
 ## Now
-Building plans/261208-0212-real-letters-launch/plan.md (/agl-build auto, approved "2 go" 2026-12-08). P1 checkpoint reached: T0–T10 done (T4 signed off 2026-12-08). P2 checkpoint reached (T11–T16 done); T17 done. STOPPED at T18 (risk: secrets/deploy/irreversible) — owner at the keyboard; hard stop at T18. Local owner: owner@wish-tree.local / local-owner-password (seed, needs db:reset).
-Prereq: Docker Desktop running (local Supabase stack). Hard stops: T4 (auth), T18 (secrets/deploy/irreversible).
+LAUNCHED 2026-12-08: plan complete (T0–T18 ✅). Production https://wish-tree-nu.vercel.app (Supabase wish-tree-prod wdmpyaxbfxamugynwfbn); staging wish-tree-staging wdnttpcmwofbsvjmiwae = Vercel Preview. CI on GitHub (trongtz/A-gif-4-you-), CD via Vercel Git. Season opens 10/12 00:00 HCM. Cloud passwords + owner logins + Vercel bypass in git-ignored .env.cloud.
+Since launch: letters unlimited per day, anti-script guard 30/min; CLI linked to staging by default.
 
 ## Backlog
 - Christmas World homepage — done (plans/261208-0007-christmas-world-homepage).
