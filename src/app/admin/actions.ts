@@ -4,6 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { hcmLocalToIso } from "@/lib/eventWindow";
+import { changeOwnerPassword, type ChangePasswordCode } from "@/lib/ownerPassword";
 
 export type OwnerSignInState = { status: "idle" } | { status: "error"; code: "invalid" | "server" };
 
@@ -90,4 +91,19 @@ export async function decideReply(id: string, decision: "approve" | "reject") {
 
 export async function resolveReport(targetType: "letter" | "reply", targetId: string, action: "hide" | "dismiss") {
   return moderate("resolve_report", { p_target_type: targetType, p_target_id: targetId, p_action: action });
+}
+
+export type ChangePasswordState = { status: "idle" | "saved" } | { status: "error"; code: ChangePasswordCode | "mismatch" };
+
+/** The owner changes their own password; the current one is checked first. */
+export async function changePassword(_previous: ChangePasswordState, formData: FormData): Promise<ChangePasswordState> {
+  const current = String(formData.get("current_password") ?? "");
+  const next = String(formData.get("new_password") ?? "");
+  if (next !== String(formData.get("confirm_password") ?? "")) return { status: "error", code: "mismatch" };
+  try {
+    const result = await changeOwnerPassword(await createSupabaseServerClient(), current, next);
+    return result.ok ? { status: "saved" } : { status: "error", code: result.code };
+  } catch {
+    return { status: "error", code: "server" };
+  }
 }

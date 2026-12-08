@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { OwnerSignIn } from "@/components/admin/OwnerSignIn";
 import { EventWindowForm } from "@/components/admin/EventWindowForm";
+import { ChangePasswordForm } from "@/components/admin/ChangePasswordForm";
 import { AdminCounts, type Counts } from "@/components/admin/AdminCounts";
 import { ReportsQueue, type OpenReport } from "@/components/admin/ReportsQueue";
 import { getEventWindow } from "@/lib/publicStats";
@@ -36,6 +37,7 @@ export default async function AdminPage() {
       <ReportsQueue reports={letters<OpenReport>(reports, "reports")} />
       <ModerationQueue pending={letters<PendingLetter>(pending)} approved={letters<ApprovedLetter>(approved)} replies={letters<PendingReply>(replies, "replies")} />
       <EventWindowForm current={eventWindow} />
+      <ChangePasswordForm />
     </main>
   );
 }
