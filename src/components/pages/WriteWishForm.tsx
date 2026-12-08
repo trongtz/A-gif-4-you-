@@ -7,7 +7,6 @@ import { submitLetter, type SubmitLetterCode, type SubmitLetterState } from "@/a
 const ERRORS: Record<SubmitLetterCode, string> = {
   too_short: "Lời nhắn cần có ít nhất 10 ký tự.",
   too_long: "Lời nhắn không thể dài quá 500 ký tự.",
-  daily_limit: "Hôm nay bạn đã gửi đủ 5 lời nhắn. Hẹn bạn ngày mai nhé.",
   closed: "Mùa gửi thư đang tạm đóng. Hẹn bạn khi khu rừng mở cửa lại.",
   server: "Có chút trục trặc khi gửi. Bạn thử lại sau giây lát nhé.",
 };

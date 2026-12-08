@@ -2,7 +2,7 @@
 
 import { ensureVisitor } from "@/lib/visitor";
 
-export type SubmitLetterCode = "too_short" | "too_long" | "daily_limit" | "closed" | "server";
+export type SubmitLetterCode = "too_short" | "too_long" | "closed" | "server";
 export type SubmitLetterState =
   | { status: "idle" }
   | { status: "sent" }

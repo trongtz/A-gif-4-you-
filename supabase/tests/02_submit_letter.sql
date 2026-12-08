@@ -1,4 +1,4 @@
--- T3: submit_letter validates on the server, limits 5 per local day, and
+-- T3: submit_letter validates on the server, accepts any number of letters, and
 -- respects the event window. AC-2, AC-3, AC-14 (write side).
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -26,21 +26,18 @@ select ok(exists(select 1 from private.letters where author_id = '00000000-0000-
   'the stored body is trimmed and pending');
 select is((select count(*)::int from private.letters where author_id = '00000000-0000-0000-0000-0000000000a1'), 2, 'refused letters stored nothing');
 
--- Two more (4 total), then mark one rejected: rejected letters still count.
+-- There is no daily limit: letters 3 to 7 in the same day are all accepted.
 set local role authenticated;
 select pg_temp.act_as('00000000-0000-0000-0000-0000000000a1');
 select public.submit_letter('Lá thư thứ ba trong ngày.');
 select public.submit_letter('Lá thư thứ tư trong ngày.');
-reset role;
-update private.letters set status = 'rejected' where body = 'Lá thư thứ tư trong ngày.';
-set local role authenticated;
-select pg_temp.act_as('00000000-0000-0000-0000-0000000000a1');
-select is(public.submit_letter('Lá thư thứ năm trong ngày.'), '{"ok": true, "status": "pending"}'::jsonb, 'the 5th letter of the day is accepted');
-select is(public.submit_letter('Lá thư thứ sáu trong ngày.'), '{"ok": false, "code": "daily_limit"}'::jsonb, 'the 6th letter of the day is refused (rejected ones count)');
+select public.submit_letter('Lá thư thứ năm trong ngày.');
+select is(public.submit_letter('Lá thư thứ sáu trong ngày.'), '{"ok": true, "status": "pending"}'::jsonb, 'the 6th letter of the day is accepted');
+select is(public.submit_letter('Lá thư thứ bảy trong ngày.'), '{"ok": true, "status": "pending"}'::jsonb, 'the 7th letter of the day is accepted (no daily limit)');
 
 -- Another visitor has their own allowance.
 select pg_temp.act_as('00000000-0000-0000-0000-0000000000b1');
-select is(public.submit_letter('Lời nhắn của người thứ hai.'), '{"ok": true, "status": "pending"}'::jsonb, 'another visitor is not affected by A''s limit');
+select is(public.submit_letter('Lời nhắn của người thứ hai.'), '{"ok": true, "status": "pending"}'::jsonb, 'another visitor can write too');
 
 -- Outside the window nothing is accepted.
 reset role;
@@ -50,7 +47,7 @@ select pg_temp.act_as('00000000-0000-0000-0000-0000000000b1');
 select is(public.submit_letter('Gửi sau khi mùa đã khép lại.'), '{"ok": false, "code": "closed"}'::jsonb, 'outside the event window writing is refused');
 
 reset role;
-select is((select count(*)::int from private.letters where author_id in ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000b1')), 6, 'exactly the accepted letters were stored');
+select is((select count(*)::int from private.letters where author_id in ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000b1')), 8, 'exactly the accepted letters were stored');
 
 -- The anonymous Data API role (no session) cannot call it at all.
 set local role anon;

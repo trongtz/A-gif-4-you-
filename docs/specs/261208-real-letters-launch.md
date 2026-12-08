@@ -37,7 +37,7 @@ Today every letter on The Wish Tree is a demo fixture: nothing a visitor writes 
 ## Assumptions (owner may correct)
 
 - **A1. Letter length.** A letter is 10–500 characters; a reply is 1–300 characters. Plain text only.
-- **A2. Write limit.** A visitor may submit 5 letters per calendar day (Asia/Ho_Chi_Minh). Rejected letters count.
+- **A2. Write limit.** None: a visitor may submit any number of letters (owner decision 2026-12-08, replacing 5 per day). Every letter is still pre-moderated.
 - **A3. Gift flood guard.** At most 30 gift opens per visitor per minute. This blocks scripts; a person clicking never reaches it.
 - **A4. Community contents.** The top 50 approved, visible letters that have ≥1 heart, ordered by hearts (most first). Ties go to the most recently approved.
 - **A5. Interaction rights.** Anyone who can read a letter (a recipient, or anyone on Community) may heart it, save it, reply to it and report it.
@@ -56,7 +56,7 @@ Today every letter on The Wish Tree is a demo fixture: nothing a visitor writes 
 
 - **AC-1** A first-time visitor gets an anonymous identity with no sign-up step. After a reload in the same browser it is the same identity: letters they sent are still theirs.
 - **AC-2** Submitting a letter of 10–500 characters stores it as pending, and the visitor sees "đang chờ duyệt". A letter under 10 or over 500 characters is rejected by the server, even when the browser check is bypassed.
-- **AC-3** The 6th letter a visitor submits in one calendar day (Asia/Ho_Chi_Minh) is refused with a Vietnamese message. Nothing is stored.
+- **AC-3** A visitor can submit more than 5 letters in one calendar day (Asia/Ho_Chi_Minh); each is accepted as pending. (Changed 2026-12-08: was a 5-per-day limit.)
 - **AC-4** The owner can sign in to a private admin page and sees pending letters oldest first. Approve or reject takes one action per letter.
 - **AC-5** A visitor's identity cannot approve, reject, hide or read the pending queue. A direct request to do so is refused and changes nothing.
 - **AC-6** Every owner decision (approve, reject, hide) writes an audit entry recording action, target, time and owner. Audit entries cannot be edited or deleted by any visitor or by the admin page.

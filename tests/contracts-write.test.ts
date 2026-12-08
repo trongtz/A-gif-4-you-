@@ -14,12 +14,11 @@ test("submit_letter: success and validation payloads", async () => {
   assert.deepEqual((await client.rpc("submit_letter", { p_body: "x".repeat(501) })).data, { ok: false, code: "too_long" });
 });
 
-test("submit_letter: the 6th letter in a day returns daily_limit", async () => {
+test("submit_letter: there is no daily limit (8 in a row are all accepted)", async () => {
   const { client } = await newVisitor();
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 8; i++) {
     assert.deepEqual((await client.rpc("submit_letter", { p_body: `Lá thư số ${i} gửi đến bạn.` })).data, { ok: true, status: "pending" });
   }
-  assert.deepEqual((await client.rpc("submit_letter", { p_body: "Lá thư số 6 gửi đến bạn." })).data, { ok: false, code: "daily_limit" });
 });
 
 test("submit_letter: a caller without a session is refused", async () => {
