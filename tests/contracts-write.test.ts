@@ -2,7 +2,7 @@
 // Requires the local seed's wide-open event window (supabase/seed.sql).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newVisitor, noSession } from "./helpers.ts";
+import { newVisitor, noSession, sql } from "./helpers.ts";
 
 test("submit_letter: success and validation payloads", async () => {
   const { client } = await newVisitor();
@@ -19,6 +19,12 @@ test("submit_letter: there is no daily limit (8 in a row are all accepted)", asy
   for (let i = 1; i <= 8; i++) {
     assert.deepEqual((await client.rpc("submit_letter", { p_body: `Lá thư số ${i} gửi đến bạn.` })).data, { ok: true, status: "pending" });
   }
+});
+
+test("submit_letter: the 31st letter within one minute returns too_fast", async () => {
+  const { client, id } = await newVisitor();
+  sql(`insert into private.letters (author_id, body) select '${id}', 'Lá thư nhanh số ' || g from generate_series(1, 30) g`);
+  assert.deepEqual((await client.rpc("submit_letter", { p_body: "Lá thư thứ 31 trong một phút." })).data, { ok: false, code: "too_fast" });
 });
 
 test("submit_letter: a caller without a session is refused", async () => {

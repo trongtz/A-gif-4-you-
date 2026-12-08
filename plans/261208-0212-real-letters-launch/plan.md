@@ -72,7 +72,7 @@ Source spec: docs/specs/261208-real-letters-launch.md
 - acceptance:
   - RPC `submit_letter(p_body text)` returns `{ ok: true, status: 'pending' }`. It refuses with these codes:
     - `too_short` / `too_long`, checked on the trimmed length;
-    - ~~`daily_limit` on the 6th letter of the day~~ removed 2026-12-08 (migration `20261208160000_unlimited_letters.sql`): no daily limit;
+    - ~~`daily_limit` on the 6th letter of the day~~ removed 2026-12-08 (migration `20261208160000_unlimited_letters.sql`): no daily limit; `too_fast` on the 31st letter within a rolling minute (`20261208170000_letter_burst_guard.sql`);
     - `closed` outside the event window.
   - Server action `submitLetter` calls `ensureVisitor()` and then the RPC.
   - `WriteWishForm` uses `useActionState`: it shows the server's Vietnamese error and, on success, the "đang chờ duyệt" confirmation.
@@ -259,7 +259,7 @@ Every visitor-facing boundary is a server action wrapping one RPC. The table bel
 
 | RPC / action | Request | Success response | Error codes |
 |---|---|---|---|
-| `submit_letter` / `submitLetter` | `{ body: string }` | `{ ok:true, status:'pending' }` | `too_short`, `too_long`, `closed` |
+| `submit_letter` / `submitLetter` | `{ body: string }` | `{ ok:true, status:'pending' }` | `too_short`, `too_long`, `too_fast`, `closed` |
 | `open_gift` / `openGift` | `{ request_key: uuid }` | `{ status:'delivered', letter:{ id: uuid, body: string, approved_at: string(ISO) } }` or `{ status:'empty' }` | `{ status:'rate_limited' }`, `{ status:'closed' }` |
 | `public_stats` | — | `{ approved_letters: int }` | — |
 | `list_pending_letters` (owner) | — | `{ ok:true, letters:[{ id, body, created_at }] }` (oldest first, ≤ 200) | `forbidden` |
